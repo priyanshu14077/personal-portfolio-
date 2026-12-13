@@ -58,6 +58,12 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["Anthropic SDK", "FastAPI", "Next.js", "Cloud Run"],
     link: { label: "Visit proploy.io", href: "https://proploy.io" },
+    screenshots: [
+      { src: "/projects/proploy/sam-chat.jpg", alt: "Ask SAM: a buyer describes their team and SAM asks follow-ups, then returns a scored shortlist of three products" },
+      { src: "/projects/proploy/brief.jpg", alt: "A generated brief: executive summary, objectives, requirements and a shortlist, for a 45-person field service team" },
+      { src: "/projects/proploy/decision-inputs.jpg", alt: "Decision inputs: the goal, budget, team size, integrations and compliance SAM captured from the conversation" },
+      { src: "/projects/proploy/dashboard.jpg", alt: "The expert workspace: engagements, proposals, contracts, messages and recent activity" },
+    ],
     caseStudy: "/work/proploy",
   },
   {
@@ -173,6 +179,12 @@ export const caseStudies: CaseStudy[] = [
     ],
     stack: ["FastAPI", "Redis Streams", "PostgreSQL", "Next.js"],
     link: { label: "View on GitHub", href: `${GH}/orqen` },
+    screenshots: [
+      { src: "/projects/orqen/judge-completed.jpg", alt: "An Orqen judge run: eight tests pass through queued, expanding, running and aggregating to a final 100 out of 100" },
+      { src: "/projects/orqen/problems.jpg", alt: "Orqen's practice archive: ten problems by category and difficulty, each with its token budget and time limit" },
+      { src: "/projects/orqen/submit.jpg", alt: "An Orqen problem page: the task, scoring rules and a sample beside the system-prompt editor and model picker" },
+      { src: "/projects/orqen/judge-running.jpg", alt: "An Orqen submission mid-run, five of eight tests passed, each with its tokens, steps and latency" },
+    ],
   },
   {
     name: "Bidwright",
