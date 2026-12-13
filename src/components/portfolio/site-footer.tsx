@@ -7,7 +7,7 @@ import { BOOKING_URL, resume } from "@/data/resume"
 export function SiteFooter() {
   return (
     <footer className="paper-grain relative px-5 pt-28 pb-12 sm:px-10">
-      <TornEdge position="top" color="#f2ede2" seed={23} />
+      <TornEdge position="top" color="#f3e9d9" seed={23} />
       <div className="mx-auto flex max-w-6xl flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <p className="font-hand text-2xl text-accent">Have a problem that needs to be in production?</p>
@@ -30,7 +30,7 @@ export function SiteFooter() {
           </a>
           <a
             href={`mailto:${resume.email}`}
-            className="inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold tracking-wide text-ink shadow-[inset_0_0_0_1px_rgba(38,54,79,0.3)] transition-colors hover:text-accent hover:shadow-[inset_0_0_0_1px_#b4673d]"
+            className="inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold tracking-wide text-ink shadow-[inset_0_0_0_1px_rgba(56,39,31,0.3)] transition-colors hover:text-accent hover:shadow-[inset_0_0_0_1px_#8b5e3c]"
           >
             <Mail className="size-4" aria-hidden="true" /> {resume.email}
           </a>

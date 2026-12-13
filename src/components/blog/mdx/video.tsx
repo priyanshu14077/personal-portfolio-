@@ -7,7 +7,7 @@ import type * as React from "react"
 export function Video({ src, poster, caption, label }: { src: string; poster?: string; caption?: React.ReactNode; label?: string }) {
   return (
     <figure className="my-9">
-      <div className="overflow-hidden rounded-md border border-ink/15 bg-deep shadow-[0_24px_50px_-28px_rgba(20,33,58,0.7)]">
+      <div className="overflow-hidden rounded-md border border-ink/15 bg-deep shadow-[0_24px_50px_-28px_rgba(13,10,8,0.7)]">
         <span className="flex h-7 items-center gap-1.5 bg-paper-dim px-3" aria-hidden="true">
           <i className="size-2 rounded-full bg-ink/20" />
           <i className="size-2 rounded-full bg-ink/20" />

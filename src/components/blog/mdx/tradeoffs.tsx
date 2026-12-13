@@ -3,7 +3,7 @@ import { Minus, Plus } from "lucide-react"
 /** Pros and cons side by side: `<Tradeoffs title="..." pros={[...]} cons={[...]} />`. */
 export function Tradeoffs({ title, pros, cons }: { title?: string; pros: string[]; cons: string[] }) {
   return (
-    <div className="my-8 rounded-md border border-ink/15 bg-paper p-5 shadow-[0_12px_28px_-22px_rgba(20,33,58,0.5)] sm:p-6">
+    <div className="my-8 rounded-md border border-ink/15 bg-paper p-5 shadow-[0_12px_28px_-22px_rgba(13,10,8,0.5)] sm:p-6">
       {title && <p className="mb-4 font-display text-[21px] leading-tight text-ink">{title}</p>}
       <div className="grid gap-6 sm:grid-cols-2">
         <div>

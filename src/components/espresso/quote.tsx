@@ -1,0 +1,52 @@
+import { useRef } from "react"
+
+import { gsap, reducedMotion, useGsap } from "@/components/espresso/motion"
+import EdgeBlurMarqueeHero from "@/components/ui/edge-blur-marquee-hero"
+import { screenRows } from "@/data/screens"
+
+/** The principle, set over three rows of real screenshots that melt at the edges. Its words darken one by one as it scrolls. */
+export function EspressoQuote({ text }: { text: string }) {
+  const root = useRef<HTMLElement>(null)
+
+  useGsap(root, () => {
+    if (reducedMotion()) return
+    gsap.fromTo(
+      root.current!.querySelectorAll("[data-w]"),
+      { color: "rgba(56, 39, 31, 0.16)" },
+      {
+        color: "rgba(56, 39, 31, 1)",
+        ease: "none",
+        stagger: 0.1,
+        scrollTrigger: { trigger: root.current, start: "top 75%", end: "center 40%", scrub: true },
+      },
+    )
+  })
+
+  return (
+    <section ref={root} aria-label="Principle" className="relative z-10 h-svh min-h-[640px] bg-paper text-ink">
+      <EdgeBlurMarqueeHero
+        rowImages={screenRows}
+        speed={30}
+        cardWidth={384}
+        cardHeight={216}
+        phoneCardWidth={200}
+        phoneCardHeight={112}
+        radius={10}
+        backdropWidth={62}
+        backdropHeight={58}
+        backdropOpacity={90}
+        contentWidth={1000}
+        background="#f3e9d9"
+        backdropColor="#f3e9d9"
+      >
+        <p className="font-display text-[clamp(1.6rem,3.2vw,3.6rem)] leading-[1.06] tracking-[-0.045em] text-ink">
+          {text.split(" ").map((w, i) => (
+            <span key={i} data-w>
+              {w}{" "}
+            </span>
+          ))}
+        </p>
+      </EdgeBlurMarqueeHero>
+    </section>
+  )
+}

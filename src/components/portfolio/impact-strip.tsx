@@ -22,7 +22,7 @@ function ImpactStub({ item, index }: { item: Impact; index: number }) {
 export function ImpactStrip() {
   return (
     <section id="impact" aria-labelledby="impact-title" className="paper-grain relative px-5 pt-28 pb-64 sm:px-10">
-      <TornEdge position="top" color="#f2ede2" seed={11} />
+      <TornEdge position="top" color="#f3e9d9" seed={11} />
       {/* The About chapter's misty ranges, rising behind the foot of the section. */}
       <PostcardScene kind="peaks" className="top-auto h-[44%] opacity-45 [mask-image:linear-gradient(180deg,transparent,#000_40%,#000_70%,transparent)]" />
       <div className="relative mx-auto max-w-6xl">

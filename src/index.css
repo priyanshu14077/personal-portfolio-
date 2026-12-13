@@ -1,28 +1,39 @@
 @import "tailwindcss";
 
-/* Postcard palette, shared with the torn-postcard template's defaults. */
+/*
+ * Espresso palette, measured from the reference's own tokens (--btl-*):
+ * primary #38271f, secondary #d2b99a, light #f3e9d9, accent #684735, card #fbf8f2, dark #1a110c, amber #d9a25b.
+ * The dark stage renders at #070605 with a walnut glow; the footer is pure black.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy: #24375a;
-  --color-deep: #14213a;
-  --color-night: #0c1528;
-  --color-fog: #d5d0c3;
-  --color-paper: #f2ede2;
-  --color-paper-dim: #e6dfcf;
-  --color-ink: #26364f;
-  --color-accent: #b4673d;
-  --color-tape: #a9c1d6;
-  --color-muted: #1d2c49;
-  --color-muted-foreground: rgba(242, 237, 226, 0.55);
-  --font-display: "Newsreader", "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-hand: "Caveat", "Bradley Hand", cursive;
+  --color-navy: #1a110c;
+  --color-deep: #070605;
+  --color-night: #000000;
+  --color-fog: #d2b99a;
+  --color-paper: #f3e9d9;
+  --color-paper-dim: #e8dac3;
+  --color-card: #fbf8f2;
+  --color-ink: #38271f;
+  --color-walnut: #684735;
+  --color-accent: #684735;
+  --color-amber: #d9a25b;
+  --color-tape: #d2b99a;
+  --color-sand: #d2b99a;
+  --color-muted: #1a110c;
+  --color-muted-foreground: rgba(243, 233, 217, 0.55);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-film: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swap: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 :root {
-  --background: #14213a;
-  --foreground: #f2ede2;
+  --background: #070605;
+  --foreground: #f3e9d9;
 }
 
 html,
@@ -37,8 +48,8 @@ body {
 .paper-grain {
   background-color: var(--color-paper);
   background-image:
-    radial-gradient(rgba(38, 54, 79, 0.05) 1px, transparent 1px),
-    radial-gradient(rgba(180, 103, 61, 0.035) 1px, transparent 1px);
+    radial-gradient(rgba(56, 39, 31, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(104, 71, 53, 0.035) 1px, transparent 1px);
   background-size: 7px 7px, 13px 13px;
   background-position: 0 0, 3px 5px;
 }
@@ -115,7 +126,7 @@ body {
 
 /* The template ships its own serif stack; point it at the site's display face. */
 .tpp-root.tpp-root {
-  --tpp-serif: "Newsreader", "Cormorant Garamond", Georgia, serif;
+  --tpp-serif: "Space Grotesk", sans-serif;
 }
 
 /*
@@ -396,4 +407,99 @@ body {
   max-width: 100%;
   height: auto;
 }
+}
+
+/* ---------- Espresso home ---------- */
+
+/* Smooth scroll (Lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Film grain over the whole page, as on the reference. */
+.ep-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+  opacity: 0.18;
+}
+
+/* Rolling label: every character is stacked twice and slides up a line on hover, staggered. */
+.roll-char {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+.roll-char > span {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.55s var(--ease-film);
+  transition-delay: calc(var(--i) * 16ms);
+}
+.roll:hover .roll-char > span,
+.roll:focus-visible .roll-char > span {
+  transform: translateY(-50%);
+}
+
+/* Viewfinder corners: they sit a gap outside the frame and close in on hover. */
+.ep-corners {
+  --gap: 1vw;
+  --line: 2px;
+}
+.ep-corners > i {
+  position: absolute;
+  width: 1.6vw;
+  height: 1.6vw;
+  min-width: 14px;
+  min-height: 14px;
+  border-color: currentColor;
+  transition: transform 0.6s var(--ease-film);
+}
+.ep-corners > i:nth-child(1) { top: calc(var(--gap) * -1); left: calc(var(--gap) * -1); border-top: var(--line) solid; border-left: var(--line) solid; }
+.ep-corners > i:nth-child(2) { top: calc(var(--gap) * -1); right: calc(var(--gap) * -1); border-top: var(--line) solid; border-right: var(--line) solid; }
+.ep-corners > i:nth-child(3) { bottom: calc(var(--gap) * -1); left: calc(var(--gap) * -1); border-bottom: var(--line) solid; border-left: var(--line) solid; }
+.ep-corners > i:nth-child(4) { bottom: calc(var(--gap) * -1); right: calc(var(--gap) * -1); border-bottom: var(--line) solid; border-right: var(--line) solid; }
+.ep-corners.inset > i:nth-child(1) { top: var(--gap); left: var(--gap); }
+.ep-corners.inset > i:nth-child(2) { top: var(--gap); right: var(--gap); }
+.ep-corners.inset > i:nth-child(3) { bottom: var(--gap); left: var(--gap); }
+.ep-corners.inset > i:nth-child(4) { bottom: var(--gap); right: var(--gap); }
+.group:hover .ep-corners > i:nth-child(1) { transform: translate(calc(var(--gap) * 0.6), calc(var(--gap) * 0.6)); }
+.group:hover .ep-corners > i:nth-child(2) { transform: translate(calc(var(--gap) * -0.6), calc(var(--gap) * 0.6)); }
+.group:hover .ep-corners > i:nth-child(3) { transform: translate(calc(var(--gap) * 0.6), calc(var(--gap) * -0.6)); }
+.group:hover .ep-corners > i:nth-child(4) { transform: translate(calc(var(--gap) * -0.6), calc(var(--gap) * -0.6)); }
+
+/* Loader: a 3x3 grid of squares in a travelling wave, the reference's own keyframes. */
+@keyframes ep-wave {
+  0%, 100% { transform: scale(0.35) translateY(0); opacity: 0.2; }
+  40% { transform: scale(1.15) translateY(-2px); opacity: 1; }
+  70% { transform: scale(0.65) translateY(0); opacity: 0.55; }
+}
+@keyframes ep-fade {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+.ep-wave {
+  animation: ep-wave 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ep-wave { animation: ep-fade 2s ease-in-out infinite; }
+  .roll-char > span, .ep-corners > i { transition: none; }
+}
+
+/* Labels and figures speak in the mono: any uppercase tracked label or tabular figure that has not
+   chosen a family of its own. Base layer, so an explicit font-* utility still wins. */
+@layer base {
+  .uppercase,
+  .tabular-nums {
+    font-family: var(--font-mono);
+  }
 }

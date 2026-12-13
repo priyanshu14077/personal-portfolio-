@@ -1,6 +1,7 @@
 import type { LuminaSlide } from "@/components/ui/lumina-interactive-list"
 
-// Live projects use screenshots of the real sites, framed. Prototypes without a
+// Live projects use screenshots of the real sites (Proploy, Veridoc, Tether, Emtech, Orqen and EZ Works
+// were re-captured raw in December 2026; the rest are still framed on the old navy). Prototypes without a
 // public deploy use an illustration of what they do, captioned as such.
 export const projects: LuminaSlide[] = [
   {
@@ -8,7 +9,7 @@ export const projects: LuminaSlide[] = [
     meta: "Full-stack engineer, 2025 to now",
     description:
       "An AI software and expert marketplace. One of three engineers on a team of five, I built its agents on the native Anthropic SDK and a pipeline that cut catalog ingestion from three days to about twenty seconds per product.",
-    media: "/projects/proploy.jpg",
+    media: "/projects/proploy/home.jpg",
     video: "/videos/proploy-launch.mp4",
     tags: ["Anthropic SDK", "FastAPI", "Next.js", "Cloud Run"],
     link: { label: "Visit proploy.io", href: "https://proploy.io" },
@@ -59,7 +60,6 @@ export const projects: LuminaSlide[] = [
     media: "/projects/orqen.jpg",
     tags: ["FastAPI", "Redis Streams", "PostgreSQL", "Next.js"],
     link: { label: "View on GitHub", href: "https://github.com/priyanshu14077/orqen" },
-    caption: "Illustration",
   },
   {
     title: "Bidwright",
@@ -109,5 +109,14 @@ export const projects: LuminaSlide[] = [
     tags: ["Next.js 16", "FastAPI", "Supabase"],
     link: { label: "View on GitHub", href: "https://github.com/priyanshu14077/CEX" },
     caption: "Illustration",
+  },
+  {
+    title: "EZ Works",
+    meta: "Independent build, live",
+    description:
+      "A showcase of demanding React interfaces: a recursive tree with lazy loading, deep nesting and drag-to-reorder, and a Kanban board on normalised state where moving a card never re-renders the whole board.",
+    media: "/projects/ezworks.jpg",
+    tags: ["Next.js 16", "React 19", "dnd-kit", "Tailwind CSS"],
+    link: { label: "Visit the site", href: "https://ez-works-five.vercel.app" },
   },
 ]

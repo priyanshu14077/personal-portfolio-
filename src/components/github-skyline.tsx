@@ -4,10 +4,10 @@ import ContributionSkyline from "@/components/ui/contribution-skyline"
 import snapshot from "@/data/contributions.json"
 import { GITHUB_USER } from "@/data/resume"
 
-// Low → high activity, drawn from the postcard palette: tape blue up to the copper accent and paper white.
+// Low → high activity, roasted up the espresso palette: walnut through caramel and sand to cream.
 const POSTCARD_PALETTE = {
-  light: ["#a9c1d6", "#6f8fb3", "#b4673d", "#26364f"],
-  dark: ["#2e4468", "#5b7aa0", "#b4673d", "#f2ede2"],
+  light: ["#d2b99a", "#a87b56", "#684735", "#38271f"],
+  dark: ["#3a281e", "#684735", "#a87b56", "#f3e9d9"],
 }
 
 type Contributions = typeof snapshot
@@ -34,13 +34,13 @@ export function GithubSkyline() {
     <section
       id="commits"
       aria-labelledby="commits-title"
-      className="w-full bg-[#14213a] px-5 py-32 text-[#f2ede2] sm:px-10"
+      className="w-full bg-[#0d0a08] px-5 py-32 text-[#f3e9d9] sm:px-10"
     >
       <div className="mx-auto w-full max-w-[980px]">
-        <p className="text-[15px] font-medium text-[#a9c1d6]">Off the clock</p>
+        <p className="text-[15px] font-medium text-[#d2b99a]">Off the clock</p>
         <h2
           id="commits-title"
-          className="mt-3 mb-14 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.15] font-normal"
+          className="mt-3 mb-14 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.15] font-medium tracking-[-0.03em]"
         >
           Between deployments, I keep building
         </h2>
@@ -54,7 +54,7 @@ export function GithubSkyline() {
               href={`https://github.com/${GITHUB_USER}`}
               target="_blank"
               rel="noreferrer"
-              className="underline decoration-[#b4673d] underline-offset-4 hover:text-white"
+              className="underline decoration-[#8b5e3c] underline-offset-4 hover:text-[#d2b99a]"
             >
               github.com/{GITHUB_USER}
             </a>
