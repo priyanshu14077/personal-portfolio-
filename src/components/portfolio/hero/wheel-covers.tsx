@@ -50,7 +50,7 @@ export function WheelCardCover({ card }: { card: WheelCard }) {
     <div
       className={cn(
         "flex size-full flex-col justify-between px-[7%] py-[6.5%] text-left",
-        light ? "paper-grain text-ink" : "bg-[linear-gradient(160deg,#24375a_0%,#14213a_80%)] text-paper",
+        light ? "paper-grain text-ink" : "bg-[linear-gradient(160deg,#1c130e_0%,#0d0a08_80%)] text-paper",
       )}
     >
       <div>
