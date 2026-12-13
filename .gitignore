@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw screenshot originals: the site serves the cropped JPGs beside them.
+public/projects/*/original/
