@@ -13,7 +13,7 @@ export function BlogPage({ masthead, children }: { masthead: React.ReactNode; ch
       <header className="relative overflow-hidden bg-deep">
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-[85%] bg-[radial-gradient(60%_75%_at_50%_100%,rgba(104,71,53,0.45)_0%,rgba(56,39,31,0.18)_45%,transparent_75%)]"
+          className="absolute inset-x-0 bottom-0 h-[85%] bg-[radial-gradient(60%_75%_at_50%_100%,rgba(58, 77, 117,0.45)_0%,rgba(22, 33, 58,0.18)_45%,transparent_75%)]"
         />
         <div className="relative">
           <BlogNav />
