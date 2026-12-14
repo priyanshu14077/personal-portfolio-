@@ -83,14 +83,14 @@ export function ParallaxComponent({
               )}
               <h2
                 data-parallax-line
-                className="mt-4 font-display text-[clamp(2rem,4.2vw,4.6rem)] leading-[1.02] tracking-[-0.05em] text-paper [text-shadow:0_0.3vw_2.4vw_rgba(7,6,5,0.45)]"
+                className="mt-4 font-display text-[clamp(2rem,4.2vw,4.6rem)] leading-[1.02] tracking-[-0.05em] text-paper [text-shadow:0_0.3vw_2.4vw_rgba(7, 10, 18,0.45)]"
               >
                 {title}
               </h2>
               {body && (
                 <p
                   data-parallax-line
-                  className="mx-auto mt-5 max-w-[46ch] text-[clamp(14px,1.15vw,18px)] leading-relaxed text-paper/80 [text-shadow:0_0.2vw_1.6vw_rgba(7,6,5,0.6)]"
+                  className="mx-auto mt-5 max-w-[46ch] text-[clamp(14px,1.15vw,18px)] leading-relaxed text-paper/80 [text-shadow:0_0.2vw_1.6vw_rgba(7, 10, 18,0.6)]"
                 >
                   {body}
                 </p>
@@ -100,8 +100,8 @@ export function ParallaxComponent({
           {front.map((l, i) => img(l, i + back.length))}
         </div>
         {/* Soft edges: the hero's black melts into the sky, and the ground melts into the next section. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-[linear-gradient(180deg,#070605_8%,rgba(7,6,5,0.6)_45%,transparent)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-[linear-gradient(0deg,#070605_18%,rgba(7,6,5,0.65)_55%,transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-[linear-gradient(180deg,#070a12_8%,rgba(7, 10, 18,0.6)_45%,transparent)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-[linear-gradient(0deg,#070a12_18%,rgba(7, 10, 18,0.65)_55%,transparent)]" />
       </div>
     </section>
   )

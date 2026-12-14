@@ -395,7 +395,7 @@ export function LuminaInteractiveList({
           key={slide.video}
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute top-1/2 right-[4%] z-[2] hidden w-[min(46%,44rem)] -translate-y-1/2 overflow-hidden rounded-md border border-paper/15 bg-deep shadow-[0_30px_60px_-24px_rgba(0,0,0,0.85)] transition-[opacity,scale] duration-700 ease-out lg:block",
+            "pointer-events-none absolute top-1/2 right-[4%] z-[2] hidden w-[min(46%,44rem)] -translate-y-1/2 overflow-hidden rounded-md border border-paper/15 bg-deep shadow-[0_30px_60px_-24px_rgba(0, 0, 0,0.85)] transition-[opacity,scale] duration-700 ease-out lg:block",
             settled ? "scale-100 opacity-100" : "scale-[0.97] opacity-0",
           )}
         >
@@ -418,7 +418,7 @@ export function LuminaInteractiveList({
       {/* Shade the left (and, on phones, the bottom) so the text always reads. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,6,5,0.96)_0%,rgba(7,6,5,0.85)_36%,rgba(7,6,5,0)_62%)] max-md:bg-[linear-gradient(0deg,rgba(7,6,5,0.97)_0%,rgba(7,6,5,0.92)_58%,rgba(7,6,5,0.55)_78%,rgba(7,6,5,0.25)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7, 10, 18,0.96)_0%,rgba(7, 10, 18,0.85)_36%,rgba(7, 10, 18,0)_62%)] max-md:bg-[linear-gradient(0deg,rgba(7, 10, 18,0.97)_0%,rgba(7, 10, 18,0.92)_58%,rgba(7, 10, 18,0.55)_78%,rgba(7, 10, 18,0.25)_100%)]"
       />
 
       {/* The whole slide opens the project's live site or repository. Text and controls sit above it. */}
