@@ -143,7 +143,7 @@ export function EspressoHero({ name, headline, intro }: Props) {
       <div
         data-glow
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(70%_55%_at_50%_100%,rgba(104,71,53,0.32),transparent_72%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(70%_55%_at_50%_100%,rgba(58, 77, 117,0.32),transparent_72%)]"
       />
 
       {/* "Classic Laptop" by Arrangemonk (Poly Haven, CC0): it opens after the loader, tilts with the
@@ -212,7 +212,7 @@ export function EspressoHero({ name, headline, intro }: Props) {
             ))}
           </dl>
           <p data-hud className="mt-4 text-[clamp(11px,0.9vw,13px)] leading-relaxed text-paper/45">
-            Move the pointer to tilt it, click the laptop to run the agent.
+            Tilt it with the pointer. Click to run the agent.
             {runs > 0 && <span className="text-sand"> {String(runs).padStart(2, "0")} runs.</span>}
           </p>
         </div>
@@ -237,7 +237,7 @@ export function EspressoHero({ name, headline, intro }: Props) {
             }}
             className="roll mt-6 inline-flex border border-paper/30 px-[max(12px,0.9vw)] py-[max(7px,0.55vw)] text-[clamp(12px,0.95vw,14px)] text-paper transition-colors duration-300 hover:border-sand hover:bg-sand hover:text-ink"
           >
-            <RollText text="See the work" />
+            <RollText text="See the field record" />
           </a>
         </div>
       </div>
