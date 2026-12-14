@@ -1,5 +1,6 @@
 import { useRef } from "react"
 
+import { ChapterMark } from "@/components/espresso/chapter"
 import { gsap, reducedMotion, SplitWords, useGsap } from "@/components/espresso/motion"
 import { AiScene, type AiControls } from "@/components/espresso/ai-scene"
 
@@ -43,7 +44,7 @@ export function EspressoAbout({ title, paragraphs, facts }: Props) {
       aria-labelledby="about-title"
       className="relative isolate z-[5] overflow-hidden bg-deep px-5 py-28 text-paper sm:px-[2.2vw] sm:py-[10vw]"
     >
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_55%_at_50%_100%,rgba(104,71,53,0.32),transparent_72%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_55%_at_50%_100%,rgba(58, 77, 117,0.32),transparent_72%)]" />
       {/* One centred column: the print, the headline, the copy, then the facts in a row. */}
       <div data-content className="mx-auto flex max-w-[1100px] flex-col items-center text-center">
         <AiScene
@@ -54,6 +55,7 @@ export function EspressoAbout({ title, paragraphs, facts }: Props) {
           className="mb-[max(24px,2vw)] aspect-[16/8] w-[min(92vw,760px)]"
         />
 
+        <ChapterMark id="engineer" className="mb-5 text-sand" />
         <h2 id="about-title" className="font-display text-[clamp(2.4rem,5vw,5.4rem)] leading-[0.95] tracking-[-0.05em]">
           <SplitWords text={title[0]} />
           <br />

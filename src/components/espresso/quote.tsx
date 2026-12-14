@@ -1,5 +1,6 @@
 import { useRef } from "react"
 
+import { ChapterMark } from "@/components/espresso/chapter"
 import { gsap, reducedMotion, useGsap } from "@/components/espresso/motion"
 import EdgeBlurMarqueeHero from "@/components/ui/edge-blur-marquee-hero"
 import { screenRows } from "@/data/screens"
@@ -12,9 +13,9 @@ export function EspressoQuote({ text }: { text: string }) {
     if (reducedMotion()) return
     gsap.fromTo(
       root.current!.querySelectorAll("[data-w]"),
-      { color: "rgba(56, 39, 31, 0.16)" },
+      { color: "rgba(22, 33, 58, 0.16)" },
       {
-        color: "rgba(56, 39, 31, 1)",
+        color: "rgba(22, 33, 58, 1)",
         ease: "none",
         stagger: 0.1,
         scrollTrigger: { trigger: root.current, start: "top 75%", end: "center 40%", scrub: true },
@@ -23,7 +24,7 @@ export function EspressoQuote({ text }: { text: string }) {
   })
 
   return (
-    <section ref={root} aria-label="Principle" className="relative z-10 h-svh min-h-[640px] bg-paper text-ink">
+    <section ref={root} aria-label="The rule" className="relative z-10 h-svh min-h-[640px] bg-paper text-ink">
       <EdgeBlurMarqueeHero
         rowImages={screenRows}
         speed={30}
@@ -36,9 +37,10 @@ export function EspressoQuote({ text }: { text: string }) {
         backdropHeight={58}
         backdropOpacity={90}
         contentWidth={1000}
-        background="#f3e9d9"
-        backdropColor="#f3e9d9"
+        background="#efebe2"
+        backdropColor="#efebe2"
       >
+        <ChapterMark id="rule" className="mb-6 text-walnut" />
         <p className="font-display text-[clamp(1.6rem,3.2vw,3.6rem)] leading-[1.06] tracking-[-0.045em] text-ink">
           {text.split(" ").map((w, i) => (
             <span key={i} data-w>

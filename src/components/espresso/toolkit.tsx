@@ -1,4 +1,5 @@
 import { useRef } from "react"
+import { ChapterMark } from "@/components/espresso/chapter"
 import type { SimpleIcon } from "simple-icons"
 
 import { gsap, reducedMotion, RollText, ScrollTrigger, SplitWords, useGsap } from "@/components/espresso/motion"
@@ -198,18 +199,19 @@ export function Toolkit() {
     >
       <div data-bg aria-hidden className="absolute inset-0 -z-10">
         <Photo name="stage" className="absolute inset-0" imgClassName="opacity-30" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#070605_0%,rgba(7,6,5,0.6)_45%,#070605_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#070a12_0%,rgba(7, 10, 18,0.6)_45%,#070a12_100%)]" />
       </div>
 
       <div className="flex min-h-svh flex-col justify-between gap-12 px-5 pt-[88px] pb-[2.2vw] sm:px-[2.2vw] sm:pt-[6vw] min-[900px]:h-svh">
         <div className="grid flex-1 gap-10 min-[900px]:grid-cols-[minmax(0,26vw)_1fr] min-[900px]:gap-[4vw]">
           {/* Left: title and the category list with its sliding indicator */}
           <div className="flex flex-col">
+            <ChapterMark id="kit" className="mb-4 text-sand" />
             <h2 id="toolkit-title" className="font-display text-[clamp(2.2rem,4vw,4.4rem)] leading-none tracking-[-0.05em]">
-              <SplitWords text="The Kit" />
+              <SplitWords text="Field Kit" />
             </h2>
             <p className="mt-5 max-w-[34ch] text-[clamp(14px,1.1vw,17px)] leading-relaxed text-paper/70">
-              What goes in the bag for every engagement. The lens changes with the job; the habits don't.
+              What I carry into every engagement. The stack bends to the client's; the habits stay mine.
             </p>
             <div className="relative mt-[3vw] hidden min-[900px]:block">
               <span aria-hidden className="absolute top-0 left-0 w-px bg-sand" data-bar style={{ height: `${100 / n}%` }} />
@@ -230,7 +232,7 @@ export function Toolkit() {
               href="/uses"
               className="roll mt-6 inline-flex w-fit border border-paper/30 px-3.5 py-2 text-[13px] transition-colors hover:border-sand hover:bg-sand hover:text-ink"
             >
-              <RollText text="How I work" />
+              <RollText text="The full setup" />
             </a>
           </div>
 
@@ -238,7 +240,7 @@ export function Toolkit() {
           <div className="relative flex flex-col gap-12 min-[900px]:block">
             {/* The accelerator: it opens layer by layer and turns a sixth for every category. */}
             <div className="pointer-events-none absolute inset-x-[8%] top-[2%] bottom-[38%] hidden min-[900px]:block">
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_40%_at_50%_70%,rgba(104,71,53,0.4),transparent_75%)]" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(45%_40%_at_50%_70%,rgba(58, 77, 117,0.4),transparent_75%)]" />
               <AiScene kind="chip" tone="dark" controls={box} label="An AI accelerator chip opening layer by layer" className="absolute inset-0" />
             </div>
             <p aria-hidden className="absolute top-0 right-0 hidden h-[1em] overflow-hidden font-display text-[clamp(4rem,9vw,10rem)] leading-none font-light text-sand/25 tabular-nums min-[900px]:block">
