@@ -33,7 +33,7 @@ function Notes({ quotes }: { quotes: string[] }) {
       {quotes.map((q, i) => (
         <li
           key={q}
-          className="rounded-[2px] bg-[#f6e9b8] px-2.5 py-2 font-hand text-[16px] leading-[1.15] text-ink shadow-[0_6px_14px_-8px_rgba(0,0,0,0.7)]"
+          className="rounded-[2px] bg-[#f6e9b8] px-2.5 py-2 font-hand text-[16px] leading-[1.15] text-ink shadow-[0_6px_14px_-8px_rgba(0, 0, 0,0.7)]"
           style={{ rotate: `${[-2, 1.5, -1][i]}deg` }}
         >
           {q}
@@ -50,7 +50,7 @@ export function WheelCardCover({ card }: { card: WheelCard }) {
     <div
       className={cn(
         "flex size-full flex-col justify-between px-[7%] py-[6.5%] text-left",
-        light ? "paper-grain text-ink" : "bg-[linear-gradient(160deg,#1c130e_0%,#0d0a08_80%)] text-paper",
+        light ? "paper-grain text-ink" : "bg-[linear-gradient(160deg,#1c130e_0%,#070a12_80%)] text-paper",
       )}
     >
       <div>

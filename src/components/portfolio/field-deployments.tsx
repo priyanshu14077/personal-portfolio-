@@ -86,7 +86,7 @@ function Screenshots({ shots, href }: { shots: NonNullable<CaseStudy["screenshot
         href={href}
         target="_blank"
         rel="noreferrer"
-        className="block overflow-hidden rounded-md border border-ink/15 bg-deep shadow-[0_24px_50px_-28px_rgba(13,10,8,0.7)] transition-transform duration-500 group-hover/card:-rotate-1 motion-reduce:transition-none"
+        className="block overflow-hidden rounded-md border border-ink/15 bg-deep shadow-[0_24px_50px_-28px_rgba(7, 10, 18,0.7)] transition-transform duration-500 group-hover/card:-rotate-1 motion-reduce:transition-none"
       >
         <span className="flex h-7 items-center gap-1.5 bg-paper-dim px-3" aria-hidden="true">
           <i className="size-2 rounded-full bg-ink/20" />
@@ -100,7 +100,7 @@ function Screenshots({ shots, href }: { shots: NonNullable<CaseStudy["screenshot
           src={second.src}
           alt={second.alt}
           loading="lazy"
-          className="absolute right-[-4%] bottom-0 w-[52%] rotate-2 rounded-md border border-ink/15 shadow-[0_20px_40px_-20px_rgba(13,10,8,0.8)] transition-transform duration-500 group-hover/card:rotate-0 motion-reduce:transition-none max-sm:hidden"
+          className="absolute right-[-4%] bottom-0 w-[52%] rotate-2 rounded-md border border-ink/15 shadow-[0_20px_40px_-20px_rgba(7, 10, 18,0.8)] transition-transform duration-500 group-hover/card:rotate-0 motion-reduce:transition-none max-sm:hidden"
         />
       ) : null}
     </div>

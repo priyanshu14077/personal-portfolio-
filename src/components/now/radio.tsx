@@ -64,7 +64,7 @@ function Dial({ active, tuning, onTune }: { active: Station; tuning: boolean; on
   const ticks = []
   for (let f = 88; f <= 108; f += 0.5) ticks.push(f)
   return (
-    <div className="relative h-28 overflow-hidden rounded-md border border-ink/20 bg-paper-dim shadow-[inset_0_2px_10px_rgba(13,10,8,0.25)] sm:h-32">
+    <div className="relative h-28 overflow-hidden rounded-md border border-ink/20 bg-paper-dim shadow-[inset_0_2px_10px_rgba(7, 10, 18,0.25)] sm:h-32">
       <div className="absolute inset-y-0 inset-x-5 sm:inset-x-6">
       <div className={cn("absolute inset-0 transition-opacity duration-300", tuning ? "opacity-60" : "opacity-100")}>
         {ticks.map((f) => (
@@ -99,11 +99,11 @@ function Dial({ active, tuning, onTune }: { active: Station; tuning: boolean; on
       {/* The needle sweeps between stations; motion-reduce makes it jump. */}
       <span
         aria-hidden="true"
-        className="absolute inset-y-0 w-[3px] -translate-x-1/2 bg-accent shadow-[0_0_10px_rgba(139,94,60,0.6)] transition-[left] duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] motion-reduce:transition-none"
+        className="absolute inset-y-0 w-[3px] -translate-x-1/2 bg-accent shadow-[0_0_10px_rgba(58, 77, 117,0.6)] transition-[left] duration-700 ease-[cubic-bezier(0.3,0.7,0.2,1)] motion-reduce:transition-none"
         style={{ left: `${pct(active.freq)}%` }}
       />
       </div>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.35),transparent_40%)]" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255, 255, 255,0.35),transparent_40%)]" />
     </div>
   )
 }
@@ -192,12 +192,12 @@ export function Radio() {
   }
 
   return (
-    <section aria-label="Radio" className="rounded-xl border border-paper/10 bg-deep p-4 text-paper shadow-[0_40px_80px_-40px_rgba(7,6,5,0.85)] sm:p-7">
+    <section aria-label="Radio" className="rounded-xl border border-paper/10 bg-deep p-4 text-paper shadow-[0_40px_80px_-40px_rgba(7, 10, 18,0.85)] sm:p-7">
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="flex items-center gap-2 text-[12px] font-semibold tracking-[0.2em] text-paper/70 uppercase">
           <span
             aria-hidden="true"
-            className={cn("size-2.5 rounded-full", playing ? "animate-pulse bg-accent shadow-[0_0_10px_#8b5e3c] motion-reduce:animate-none" : "bg-paper/25")}
+            className={cn("size-2.5 rounded-full", playing ? "animate-pulse bg-accent shadow-[0_0_10px_#3a4d75] motion-reduce:animate-none" : "bg-paper/25")}
           />
           {playing ? "On air" : "Off air"}
         </p>
@@ -271,7 +271,7 @@ export function Radio() {
                   setVolume(v)
                   player.current?.setVolume(v)
                 }}
-                className="w-24 accent-[#8b5e3c]"
+                className="w-24 accent-[#3a4d75]"
               />
             </label>
           </div>

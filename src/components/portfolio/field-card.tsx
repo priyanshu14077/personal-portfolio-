@@ -21,8 +21,8 @@ export function FieldCard({
       className={cn(
         "group/card relative flex h-full flex-col overflow-hidden rounded-md border p-7 transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8",
         dark
-          ? "border-paper/15 bg-deep/75 backdrop-blur-sm hover:border-accent/50 hover:shadow-[0_22px_44px_-24px_rgba(0,0,0,0.8)]"
-          : "border-ink/15 bg-paper shadow-[0_12px_28px_-22px_rgba(13,10,8,0.5)] hover:border-accent/40 hover:shadow-[0_24px_44px_-24px_rgba(13,10,8,0.55)]",
+          ? "border-paper/15 bg-deep/75 backdrop-blur-sm hover:border-accent/50 hover:shadow-[0_22px_44px_-24px_rgba(0, 0, 0,0.8)]"
+          : "border-ink/15 bg-paper shadow-[0_12px_28px_-22px_rgba(7, 10, 18,0.5)] hover:border-accent/40 hover:shadow-[0_24px_44px_-24px_rgba(7, 10, 18,0.55)]",
         className,
       )}
     >
