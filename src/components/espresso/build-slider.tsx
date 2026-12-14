@@ -133,8 +133,8 @@ export function BuildSlider() {
           </div>
         ))}
         {/* The reference's own shade: dark roast from the left, so the copy always reads. */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(90deg,rgba(26,17,12,0.78)_0%,rgba(26,17,12,0.3)_55%,transparent_100%)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-1/2 bg-gradient-to-t from-[rgba(26,17,12,0.7)] to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(90deg,rgba(17, 26, 43,0.78)_0%,rgba(17, 26, 43,0.3)_55%,transparent_100%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-1/2 bg-gradient-to-t from-[rgba(17, 26, 43,0.7)] to-transparent" />
 
         <div className="relative z-[4] flex h-full flex-col justify-between px-5 pt-[88px] pb-8 sm:px-[2.2vw] sm:pt-[6vw] sm:pb-[2.2vw]">
           <div>
@@ -211,7 +211,7 @@ export function BuildSlider() {
         <figure
           key={slide.title + "-card"}
           data-card
-          className="absolute top-1/2 right-[6vw] z-[4] hidden w-[30vw] max-w-[520px] -translate-y-[60%] rotate-[3deg] bg-card p-[0.6vw] pb-[0.9vw] shadow-[0_3vh_6vh_-2vh_rgba(0,0,0,0.6)] lg:block"
+          className="absolute top-1/2 right-[6vw] z-[4] hidden w-[30vw] max-w-[520px] -translate-y-[60%] rotate-[3deg] bg-card p-[0.6vw] pb-[0.9vw] shadow-[0_3vh_6vh_-2vh_rgba(0, 0, 0,0.6)] lg:block"
         >
           <img
             src={slide.card?.src ?? slide.media}
@@ -252,7 +252,7 @@ function filesFor(p: (typeof projects)[number]): FolderFile[] {
 // The folders' own art is generated; this recipe keeps it in the espresso palette.
 const ESPRESSO_ART: ArtRecipe = {
   style: "marble",
-  colors: ["#070605", "#1a110c", "#38271f", "#684735", "#d9a25b", "#d2b99a", "#f3e9d9"],
+  colors: ["#070a12", "#111a2b", "#16213a", "#3a4d75", "#d6a84e", "#a9b7d0", "#efebe2"],
   scale: 0.7,
   warp: 3.4,
   angle: 0.6,
@@ -295,7 +295,7 @@ export function ProjectIndex() {
           <SplitWords text="Every Build" />
         </h3>
         <p className="mt-4 text-[clamp(13px,1.1vw,17px)] text-paper/60">
-          {projects.length} projects, 2025 to now. Hover a folder to lean it, click to open it.
+          The full record: {projects.length} systems since 2025. Open a folder for the live link, the screens and the write-up.
         </p>
         <div className="mt-[max(48px,5vw)] grid grid-cols-1 justify-items-center gap-x-[max(32px,3vw)] gap-y-[max(28px,3vw)] md:grid-cols-2 xl:grid-cols-3">
           {projects.map((p, i) => (
