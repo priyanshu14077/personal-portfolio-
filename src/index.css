@@ -2,27 +2,27 @@
 
 /*
  * Espresso palette, measured from the reference's own tokens (--btl-*):
- * primary #38271f, secondary #d2b99a, light #f3e9d9, accent #684735, card #fbf8f2, dark #1a110c, amber #d9a25b.
- * The dark stage renders at #070605 with a walnut glow; the footer is pure black.
+ * primary #16213a, secondary #a9b7d0, light #efebe2, accent #3a4d75, card #f8f6f1, dark #111a2b, amber #d6a84e.
+ * The dark stage renders at #070a12 with a walnut glow; the footer is pure black.
  */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy: #1a110c;
-  --color-deep: #070605;
+  --color-navy: #111a2b;
+  --color-deep: #070a12;
   --color-night: #000000;
-  --color-fog: #d2b99a;
-  --color-paper: #f3e9d9;
-  --color-paper-dim: #e8dac3;
-  --color-card: #fbf8f2;
-  --color-ink: #38271f;
-  --color-walnut: #684735;
-  --color-accent: #684735;
-  --color-amber: #d9a25b;
-  --color-tape: #d2b99a;
-  --color-sand: #d2b99a;
-  --color-muted: #1a110c;
-  --color-muted-foreground: rgba(243, 233, 217, 0.55);
+  --color-fog: #a9b7d0;
+  --color-paper: #efebe2;
+  --color-paper-dim: #e0dacd;
+  --color-card: #f8f6f1;
+  --color-ink: #16213a;
+  --color-walnut: #3a4d75;
+  --color-accent: #3a4d75;
+  --color-amber: #d6a84e;
+  --color-tape: #a9b7d0;
+  --color-sand: #a9b7d0;
+  --color-muted: #111a2b;
+  --color-muted-foreground: rgba(239, 235, 226, 0.55);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-hand: "Space Grotesk", ui-sans-serif, sans-serif;
@@ -32,8 +32,8 @@
 }
 
 :root {
-  --background: #070605;
-  --foreground: #f3e9d9;
+  --background: #070a12;
+  --foreground: #efebe2;
 }
 
 html,
@@ -48,8 +48,8 @@ body {
 .paper-grain {
   background-color: var(--color-paper);
   background-image:
-    radial-gradient(rgba(56, 39, 31, 0.05) 1px, transparent 1px),
-    radial-gradient(rgba(104, 71, 53, 0.035) 1px, transparent 1px);
+    radial-gradient(rgba(22, 33, 58, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(58, 77, 117, 0.035) 1px, transparent 1px);
   background-size: 7px 7px, 13px 13px;
   background-position: 0 0, 3px 5px;
 }
