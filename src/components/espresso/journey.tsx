@@ -1,5 +1,6 @@
 import { useRef } from "react"
 
+import { ChapterMark } from "@/components/espresso/chapter"
 import { AiScene, type AiControls } from "@/components/espresso/ai-scene"
 import { gsap, reducedMotion, SplitWords, useGsap } from "@/components/espresso/motion"
 
@@ -49,9 +50,10 @@ export function Journey({ milestones, span }: { milestones: Milestone[]; span: s
   return (
     <section id="journey" ref={root} aria-labelledby="journey-title" className="relative z-10 bg-paper text-ink">
       <div data-stage className="relative h-svh min-h-[620px] overflow-hidden px-5 pt-[88px] sm:px-[2.2vw] sm:pt-[6vw]">
+        <ChapterMark id="log" className="mb-4 text-walnut" />
         <div className="flex items-end justify-between gap-6">
           <h2 id="journey-title" className="font-display text-[clamp(2.2rem,4vw,4.4rem)] leading-none tracking-[-0.05em]">
-            <SplitWords text="The Journey So Far" />
+            <SplitWords text="The Field Log" />
           </h2>
           <p className="text-[clamp(13px,1.4vw,20px)] text-walnut">{span}</p>
         </div>

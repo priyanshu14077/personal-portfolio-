@@ -1,4 +1,5 @@
 import { useRef } from "react"
+import { ChapterMark } from "@/components/espresso/chapter"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 import { Link } from "react-router"
 
@@ -36,11 +37,12 @@ export function Writing() {
       />
       <div className="flex items-end justify-between gap-6 px-5 sm:px-[2.2vw]">
         <div>
+          <ChapterMark id="notes" className="mb-4 text-walnut" />
           <h2 id="writing-title" className="font-display text-[clamp(2.2rem,4vw,4.4rem)] leading-none tracking-[-0.05em]">
-            <SplitWords text="Notes from the Build" />
+            <SplitWords text="Field Notes" />
           </h2>
           <p data-in className="mt-4 max-w-[46ch] text-[clamp(13px,1.1vw,17px)] leading-relaxed text-walnut">
-            System design, the engineering behind AI products, and what shipping them taught me.
+            Write-ups from the work: how each system is built, where it broke, and what production taught me.
           </p>
         </div>
         <div data-in className="flex gap-2">
@@ -68,7 +70,7 @@ export function Writing() {
             <Corners className="[--gap:0.9vw]" />
             <Link
               to={`/blog/${p.slug}`}
-              className="flex h-full flex-col gap-4 rounded-[2px] bg-card p-[max(14px,1.2vw)] text-ink shadow-[0_1.5vh_4vh_-1.5vh_rgba(60,40,25,0.35)] transition-transform duration-700 ease-film group-hover:-translate-y-2"
+              className="flex h-full flex-col gap-4 rounded-[2px] bg-card p-[max(14px,1.2vw)] text-ink shadow-[0_1.5vh_4vh_-1.5vh_rgba(17, 26, 43,0.35)] transition-transform duration-700 ease-film group-hover:-translate-y-2"
             >
               <div className="aspect-[16/10] overflow-hidden bg-paper-dim">
                 {(p.coverImage ?? p.thumbnail) && (
@@ -94,7 +96,7 @@ export function Writing() {
 
       <div data-in className="mt-4 flex justify-center">
         <Link to="/blog" className="roll border border-ink/25 px-3.5 py-2 text-[12px] transition-colors hover:border-ink hover:bg-ink hover:text-paper">
-          <RollText text="View all notes" />
+          <RollText text="All field notes" />
         </Link>
       </div>
     </section>
