@@ -73,12 +73,12 @@ function makeScreen() {
     if (!still && now - last < 45) return
     last = now
     chars = still ? total : (chars + 2) % (total + 60)
-    ctx.fillStyle = "#0e0a07"
+    ctx.fillStyle = "#070a12"
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     // scanline glow
     const g = ctx.createRadialGradient(320, 262, 40, 320, 262, 420)
-    g.addColorStop(0, "rgba(217,162,91,0.10)")
-    g.addColorStop(1, "rgba(0,0,0,0)")
+    g.addColorStop(0, "rgba(214, 168, 78,0.10)")
+    g.addColorStop(1, "rgba(0, 0, 0,0)")
     ctx.fillStyle = g
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     ctx.font = "22px ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -88,14 +88,14 @@ function makeScreen() {
     for (const line of SCRIPT) {
       if (left <= 0) break
       const shown = line.slice(0, Math.max(0, left))
-      ctx.fillStyle = line.startsWith("$") ? "#f3e9d9" : "#d9a25b"
+      ctx.fillStyle = line.startsWith("$") ? "#efebe2" : "#d6a84e"
       ctx.fillText(shown, 28, y)
       if (left < line.length && Math.floor(now / 400) % 2 === 0) ctx.fillRect(28 + ctx.measureText(shown).width + 3, y + 2, 11, 20)
       left -= line.length + 8
       y += 38
     }
     if (flash > 0.01) {
-      ctx.fillStyle = `rgba(243,233,217,${flash})`
+      ctx.fillStyle = `rgba(239, 235, 226,${flash})`
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       flash *= 0.86
     }
@@ -147,11 +147,11 @@ export function LaptopScene({
     scene.environment = env
     scene.environmentIntensity = 0.35
 
-    const key = new DirectionalLight(new Color("#ffd2a1"), 2.6)
+    const key = new DirectionalLight(new Color("#a9b7d0"), 2.6)
     key.position.set(-1.2, 1.6, 1.4)
-    const rim = new DirectionalLight(new Color("#d9a25b"), 2.2)
+    const rim = new DirectionalLight(new Color("#d6a84e"), 2.2)
     rim.position.set(1.4, 0.8, -1.6)
-    scene.add(key, rim, new HemisphereLight(new Color("#f3e9d9"), new Color("#1a110c"), 0.5))
+    scene.add(key, rim, new HemisphereLight(new Color("#efebe2"), new Color("#111a2b"), 0.5))
 
     const camera = new PerspectiveCamera(variant === "hero" ? 26 : 30, 1, 0.01, 20)
     // Hero: small enough to sit in the middle column between the readout and the tagline.

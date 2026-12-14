@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { ChapterMark } from "@/components/espresso/chapter"
 import { Link } from "react-router"
 import { Check, Copy } from "lucide-react"
 
@@ -71,7 +72,7 @@ export function EspressoFooter({ name, email, location, title, links }: Props) {
           {/* Left: the laptop again, idling, plus what I am building right now */}
           <div className="relative hidden min-h-0 flex-col lg:flex">
             <div data-in className="relative min-h-0 flex-1">
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50%_45%_at_50%_60%,rgba(104,71,53,0.35),transparent_75%)]" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50%_45%_at_50%_60%,rgba(58, 77, 117,0.35),transparent_75%)]" />
               {uncovered && <LaptopScene variant="footer" controls={laptop} className="pointer-events-none absolute inset-0" />}
               <button
                 type="button"
@@ -97,14 +98,17 @@ export function EspressoFooter({ name, email, location, title, links }: Props) {
             )}
           </div>
           <div className="max-w-[34rem] lg:max-w-[36vw]">
+            <div data-in>
+              <ChapterMark id="engage" className="mb-4 text-sand" />
+            </div>
             <h2 data-in className="font-display text-[clamp(2.4rem,4vw,4.4rem)] leading-none tracking-[-0.05em]">
-              Say Hello
+              Start an engagement
             </h2>
             <p data-in className="mt-4 text-[clamp(13px,1.1vw,17px)] leading-relaxed text-paper/70">
-              {title}. Forward deployed roles, client engagements, or a system that needs to stop falling over. I reply within a few days.
+              {title}. A forward deployed role, a client engagement, or a system that has to stop falling over: send the problem, and I reply within a few days.
             </p>
 
-            <p data-in className="mt-[3vw] text-[clamp(11px,0.9vw,13px)] text-sand">Write directly</p>
+            <p data-in className="mt-[3vw] text-[clamp(11px,0.9vw,13px)] text-sand">Send the problem</p>
             <div data-in className="mt-2 flex items-center justify-between gap-4 border-b border-paper/20 pb-3">
               <a href={`mailto:${email}`} className="truncate font-display text-[clamp(1.1rem,1.9vw,2rem)] tracking-[-0.03em] transition-colors hover:text-sand">
                 {email}
@@ -120,7 +124,7 @@ export function EspressoFooter({ name, email, location, title, links }: Props) {
               rel="noreferrer"
               className="roll mt-6 inline-flex border border-paper/30 px-3.5 py-2 text-[12px] transition-colors hover:border-sand hover:bg-sand hover:text-ink"
             >
-              <RollText text="Book a call" />
+              <RollText text="Book a scoping call" />
             </a>
 
             <div data-in className="mt-[3vw] grid grid-cols-2 gap-8 text-[clamp(12px,0.95vw,14px)]">

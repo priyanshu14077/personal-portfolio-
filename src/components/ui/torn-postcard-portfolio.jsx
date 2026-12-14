@@ -313,8 +313,8 @@ const pt = (r, e, a) => Math.min(a, Math.max(e, r)),
 .tpp-lo{z-index:1;transform-origin:50% 100%}
 .tpp-sh,.tpp-fib,.tpp-shade{position:absolute;inset:0}
 .tpp-fib{background:var(--tpp-fiber)}
-.tpp-shade{background:rgba(8,14,26,.3)}
-.tpp-lo .tpp-shade{background:rgba(8,14,26,.18)}
+.tpp-shade{background:rgba(8, 14, 26,.3)}
+.tpp-lo .tpp-shade{background:rgba(8, 14, 26,.18)}
 .tpp-grain{position:absolute;inset:0;background-image:var(--tpp-gd);background-size:192px 192px;pointer-events:none}
 .tpp-grain[data-light]{background-image:var(--tpp-gl)}
 .tpp-box{position:absolute;left:0;right:0;top:40px;bottom:40px;overflow:clip}
@@ -327,7 +327,7 @@ const pt = (r, e, a) => Math.min(a, Math.max(e, r)),
 .tpp-serif{font-family:var(--tpp-serif)}
 .tpp-hand{font-family:var(--tpp-hand)}
 .tpp-h{font-family:var(--tpp-serif);font-weight:300;text-transform:uppercase;letter-spacing:.06em;line-height:1.08;margin:0}
-.tpp-hero-h{font-size:clamp(28px,min(4.8cqw,7.4cqh),70px);color:#f3eee4;text-shadow:0 2px 24px rgba(10,18,32,.45)}
+.tpp-hero-h{font-size:clamp(28px,min(4.8cqw,7.4cqh),70px);color:#f3eee4;text-shadow:0 2px 24px rgba(10, 18, 32,.45)}
 .tpp-sec-h{font-size:clamp(24px,min(4cqw,6cqh),56px)}
 .tpp-label{font-size:11px;letter-spacing:.24em;text-transform:uppercase}
 
@@ -349,7 +349,7 @@ const pt = (r, e, a) => Math.min(a, Math.max(e, r)),
 .tpp-tag:hover{transform:translateY(-3px) rotate(-1.5deg)}
 .tpp-tag[data-ghost]{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor;clip-path:none;border-radius:2px}
 
-.tpp-paper{background:var(--tpp-paper);color:var(--tpp-ink);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -18px rgba(8,14,26,.55),0 3px 8px rgba(8,14,26,.18)}
+.tpp-paper{background:var(--tpp-paper);color:var(--tpp-ink);box-shadow:0 1px 0 rgba(255, 255, 255,.6) inset,0 18px 40px -18px rgba(8, 14, 26,.55),0 3px 8px rgba(8, 14, 26,.18)}
 .tpp-tape{position:absolute;width:76px;height:22px;background:var(--tpp-tape);opacity:.82;clip-path:polygon(0 10%,6% 0,12% 12%,20% 0,100% 0,96% 30%,100% 55%,95% 80%,100% 100%,0 100%,4% 70%,0 45%);mix-blend-mode:multiply;z-index:3;pointer-events:none}
 .tpp-note{position:absolute;padding:14px 18px 16px;font-family:var(--tpp-hand);font-size:clamp(14px,1.35cqw,19px);line-height:1.15;text-align:center;clip-path:polygon(2% 6%,10% 0,22% 5%,40% 1%,60% 6%,78% 0,96% 4%,100% 22%,97% 48%,100% 76%,96% 100%,74% 95%,52% 100%,30% 94%,8% 100%,0 78%,3% 50%,0 24%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .tpp-note:hover{transform:rotate(-1deg) translateY(-4px) scale(1.03)}
@@ -377,14 +377,14 @@ const pt = (r, e, a) => Math.min(a, Math.max(e, r)),
 .tpp-back{transform:rotateY(180deg)}
 .tpp-postcard{width:min(800px,88cqw,calc((var(--seam) * 100cqh - 150px) * 1.66));aspect-ratio:1.62/1}
 .tpp-pc-grid{display:grid;grid-template-columns:1fr 1px 1fr;gap:clamp(12px,2cqw,26px);height:100%;padding:clamp(14px,2.2cqw,26px)}
-.tpp-rule{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.5em - 1px),rgba(38,54,79,.22) calc(1.5em - 1px),rgba(38,54,79,.22) 1.5em)}
+.tpp-rule{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.5em - 1px),rgba(38, 54, 79,.22) calc(1.5em - 1px),rgba(38, 54, 79,.22) 1.5em)}
 .tpp-hw{font-family:var(--tpp-hand);font-size:clamp(13px,1.45cqw,19px);line-height:1.5em;color:#2f4a76}
 .tpp-envelope{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .tpp-envelope .tpp-letter{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .tpp-envelope:hover{transform:rotate(-4deg) translateY(-4px)}
 .tpp-envelope:hover .tpp-letter{transform:translateY(-26px)}
 
-.tpp-polaroid{position:absolute;inset:0;padding:10px 10px 0;background:#f7f4ee;box-shadow:0 22px 40px -18px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.25);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.tpp-polaroid{position:absolute;inset:0;padding:10px 10px 0;background:#f7f4ee;box-shadow:0 22px 40px -18px rgba(0, 0, 0,.6),0 2px 6px rgba(0, 0, 0,.25);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
 .tpp-polaroid[data-f="1"]{animation:tpp-flick1 .75s cubic-bezier(.3,.6,.2,1)}
 .tpp-polaroid[data-f="2"]{animation:tpp-flick2 .75s cubic-bezier(.3,.6,.2,1)}
 @keyframes tpp-flick1{0%{translate:0 0;z-index:30}45%{translate:-70% -6%;z-index:30}55%{z-index:0}100%{translate:0 0;z-index:0}}
@@ -393,9 +393,9 @@ const pt = (r, e, a) => Math.min(a, Math.max(e, r)),
 .tpp-polaroid[data-in="2"]{animation:tpp-back2 .75s cubic-bezier(.3,.6,.2,1)}
 @keyframes tpp-back1{0%{translate:0 0;z-index:0}45%{translate:-70% -6%;z-index:0}55%{z-index:30}100%{translate:0 0;z-index:30}}
 @keyframes tpp-back2{0%{translate:0 0;z-index:0}45%{translate:-70% -6%;z-index:0}55%{z-index:30}100%{translate:0 0;z-index:30}}
-.tpp-ncard{position:relative;background:#f4f1ea;color:var(--tpp-ink);border-radius:8px;padding:clamp(14px,1.8cqw,22px);box-shadow:0 20px 40px -20px rgba(0,0,0,.65)}
-.tpp-ncard::before{content:"";position:absolute;inset:5px;border:1px solid rgba(38,54,79,.35);border-radius:5px;pointer-events:none}
-.tpp-chip{display:inline-block;padding:3px 9px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(38,54,79,.35);border-radius:99px}
+.tpp-ncard{position:relative;background:#f4f1ea;color:var(--tpp-ink);border-radius:8px;padding:clamp(14px,1.8cqw,22px);box-shadow:0 20px 40px -20px rgba(0, 0, 0,.65)}
+.tpp-ncard::before{content:"";position:absolute;inset:5px;border:1px solid rgba(38, 54, 79,.35);border-radius:5px;pointer-events:none}
+.tpp-chip{display:inline-block;padding:3px 9px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(38, 54, 79,.35);border-radius:99px}
 .tpp-round{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:99px;border:1px solid currentColor;transition:background .3s,color .3s,transform .3s}
 .tpp-round:hover{background:#f3eee4;color:var(--tpp-deep);transform:scale(1.06)}
 .tpp-pip{width:22px;height:4px;border-radius:2px;background:currentColor;opacity:.3;transition:opacity .3s,width .3s}
@@ -422,10 +422,10 @@ const pt = (r, e, a) => Math.min(a, Math.max(e, r)),
 .tpp-stamp-btn{position:relative;transition:transform .3s;opacity:.55}
 .tpp-stamp-btn[aria-pressed=true]{opacity:1;transform:rotate(-4deg) scale(1.08)}
 .tpp-stamp-btn:hover{opacity:1}
-.tpp-input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(38,54,79,.3);padding:4px 0;font-family:var(--tpp-hand);font-size:clamp(15px,1.5cqw,20px);color:#2f4a76;outline:none}
-.tpp-input::placeholder{color:rgba(47,74,118,.45)}
+.tpp-input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(38, 54, 79,.3);padding:4px 0;font-family:var(--tpp-hand);font-size:clamp(15px,1.5cqw,20px);color:#2f4a76;outline:none}
+.tpp-input::placeholder{color:rgba(47, 74, 118,.45)}
 .tpp-msg{width:100%;height:100%;resize:none;background:transparent;border:0;outline:none;padding:0;font-family:var(--tpp-hand);font-size:clamp(15px,1.5cqw,20px);line-height:1.5em;color:#2f4a76}
-.tpp-msg::placeholder{color:rgba(47,74,118,.45)}
+.tpp-msg::placeholder{color:rgba(47, 74, 118,.45)}
 .tpp-shake{animation:tpp-shake .45s}
 .tpp-shake2{animation:tpp-shake2 .45s}
 @keyframes tpp-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -1122,7 +1122,7 @@ function ue({ uid: r }) {
         children: [
           t.jsx("path", {
             d: "M142 96 C152 66 170 36 204 10 L214 6 L209 17 L222 12 L213 25 L228 22 L215 35 L230 37 L214 46 L226 52 L208 56 C192 70 176 86 160 102 Z",
-            fill: "#2a1c13",
+            fill: "#111a2b",
           }),
           t.jsx("path", {
             d: "M150 92 C162 70 178 50 200 32 M156 96 C170 80 186 64 206 50",
@@ -1856,7 +1856,7 @@ function Yt({
       position: "relative",
       width: e,
       height: a,
-      filter: "drop-shadow(0 2px 3px rgba(0,0,0,.25))",
+      filter: "drop-shadow(0 2px 3px rgba(0, 0, 0,.25))",
     },
     children: [
       t.jsxs("svg", {
@@ -1899,7 +1899,7 @@ function Yt({
             fontWeight: 700,
             letterSpacing: ".1em",
             color: "#fff",
-            textShadow: "0 1px 2px rgba(0,0,0,.4)",
+            textShadow: "0 1px 2px rgba(0, 0, 0,.4)",
           },
           children: o,
         }),
@@ -2845,7 +2845,7 @@ I'd love to hear more about ` +
                     right: "6%",
                     bottom: N ? "8%" : "22%",
                     border: "5px solid " + k.navy,
-                    boxShadow: "0 6px 14px rgba(0,0,0,.25)",
+                    boxShadow: "0 6px 14px rgba(0, 0, 0,.25)",
                   },
                   children: t.jsx(Pt, {
                     src: Q.photo,
@@ -2864,7 +2864,7 @@ I'd love to hear more about ` +
                     transform: "rotate(-4deg)",
                     background: "#fbfaf6",
                     padding: 5,
-                    boxShadow: "0 8px 16px rgba(0,0,0,.3)",
+                    boxShadow: "0 8px 16px rgba(0, 0, 0,.3)",
                   },
                   children: [
                     t.jsx("div", {
@@ -2905,7 +2905,7 @@ I'd love to hear more about ` +
             }),
             t.jsx("div", {
               className: "relative",
-              style: { background: "rgba(38,54,79,.25)" },
+              style: { background: "rgba(38, 54, 79,.25)" },
               children: t.jsx("span", {
                 className:
                   "tpp-label tpp-wide absolute left-1/2 top-1/2 whitespace-nowrap",
@@ -3048,7 +3048,7 @@ I'd love to hear more about ` +
                   {
                     className: "tpp-rule",
                     style: {
-                      borderBottom: "1px solid rgba(38,54,79,.18)",
+                      borderBottom: "1px solid rgba(38, 54, 79,.18)",
                       paddingBottom: 4,
                     },
                     children: [
@@ -3129,7 +3129,7 @@ I'd love to hear more about ` +
                     top: "-10%",
                     height: "80%",
                     background: "#fbfaf6",
-                    boxShadow: "0 2px 4px rgba(0,0,0,.15)",
+                    boxShadow: "0 2px 4px rgba(0, 0, 0,.15)",
                   },
                   children: t.jsx("div", {
                     className: "tpp-rule absolute",
@@ -3781,7 +3781,7 @@ I'd love to hear more about ` +
                       }),
                       !N &&
                         t.jsx("div", {
-                          style: { background: "rgba(38,54,79,.22)" },
+                          style: { background: "rgba(38, 54, 79,.22)" },
                         }),
                       t.jsxs("div", {
                         className: "flex min-w-0 flex-col gap-3",
@@ -3829,14 +3829,14 @@ I'd love to hear more about ` +
                             children: [
                               t.jsxs("div", {
                                 style: {
-                                  borderBottom: "1px solid rgba(38,54,79,.3)",
+                                  borderBottom: "1px solid rgba(38, 54, 79,.3)",
                                 },
                                 children: ["To: ", r],
                               }),
                               t.jsx("div", {
                                 className: "tpp-wide",
                                 style: {
-                                  borderBottom: "1px solid rgba(38,54,79,.3)",
+                                  borderBottom: "1px solid rgba(38, 54, 79,.3)",
                                 },
                                 children: a,
                               }),

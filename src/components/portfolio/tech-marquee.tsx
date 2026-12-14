@@ -6,7 +6,7 @@ import { aiAndBackend, cloudDataAndFrontend, type Tech } from "@/data/stack"
 function hoverColor(hex: string) {
   const n = parseInt(hex, 16)
   const lum = (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255
-  return lum < 0.35 ? "#f3e9d9" : `#${hex}`
+  return lum < 0.35 ? "#efebe2" : `#${hex}`
 }
 
 function TechChip({ tech }: { tech: Tech }) {
@@ -14,7 +14,7 @@ function TechChip({ tech }: { tech: Tech }) {
   return (
     <li
       className="flex shrink-0 items-center gap-3 rounded-full border border-paper/15 bg-paper/[0.04] py-3 pr-6 pl-4 text-paper/70 transition-colors hover:border-paper/40 hover:text-[var(--brand)]"
-      style={{ "--brand": icon ? hoverColor(icon.hex) : "#8b5e3c" } as React.CSSProperties}
+      style={{ "--brand": icon ? hoverColor(icon.hex) : "#3a4d75" } as React.CSSProperties}
     >
       {icon ? (
         <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 fill-current">

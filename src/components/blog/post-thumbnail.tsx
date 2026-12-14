@@ -15,7 +15,7 @@ export function PostThumbnail({ post, className }: { post: PostMeta; className?:
       tabIndex={-1}
       aria-hidden="true"
       className={cn(
-        "group/thumb block overflow-hidden rounded-md border border-ink/15 bg-deep shadow-[0_12px_28px_-22px_rgba(13,10,8,0.5)]",
+        "group/thumb block overflow-hidden rounded-md border border-ink/15 bg-deep shadow-[0_12px_28px_-22px_rgba(7, 10, 18,0.5)]",
         className,
       )}
     >

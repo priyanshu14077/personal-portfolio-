@@ -71,8 +71,8 @@ type State = { enter: number; progress: number; step: number; px: number; py: nu
 type Build = (root: Group, tone: Tone) => { update: (t: number, s: State, dt: number) => void; camera?: [number, number, number] }
 
 const PALETTE = {
-  dark: { body: "#d2b99a", ink: "#1a110c", line: "#f3e9d9", accent: "#d9a25b", soft: "#684735" },
-  light: { body: "#684735", ink: "#38271f", line: "#38271f", accent: "#c98a3e", soft: "#d2b99a" },
+  dark: { body: "#a9b7d0", ink: "#111a2b", line: "#efebe2", accent: "#d6a84e", soft: "#3a4d75" },
+  light: { body: "#3a4d75", ink: "#16213a", line: "#16213a", accent: "#d6a84e", soft: "#a9b7d0" },
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
@@ -106,7 +106,7 @@ function dot() {
   const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 30)
   g.addColorStop(0, "#fff")
   g.addColorStop(0.55, "#fff")
-  g.addColorStop(1, "rgba(255,255,255,0)")
+  g.addColorStop(1, "rgba(255, 255, 255,0)")
   ctx.fillStyle = g
   ctx.fillRect(0, 0, 64, 64)
   return new CanvasTexture(c)
@@ -195,7 +195,7 @@ function traces(accent: string) {
   const c = document.createElement("canvas")
   c.width = c.height = 512
   const ctx = c.getContext("2d")!
-  ctx.fillStyle = "#24170f"
+  ctx.fillStyle = "#111a2b"
   ctx.fillRect(0, 0, 512, 512)
   ctx.strokeStyle = accent
   ctx.globalAlpha = 0.55
@@ -230,7 +230,7 @@ function cores() {
   ctx.fillRect(0, 0, 256, 256)
   for (let y = 0; y < 8; y++)
     for (let x = 0; x < 8; x++) {
-      ctx.fillStyle = (x + y) % 3 === 0 ? "#d9a25b" : "#6b4a2c"
+      ctx.fillStyle = (x + y) % 3 === 0 ? "#d6a84e" : "#3a4d75"
       ctx.fillRect(12 + x * 30, 12 + y * 30, 22, 22)
     }
   return new CanvasTexture(c)
@@ -257,7 +257,7 @@ const chip: Build = (root, tone) => {
   const p = PALETTE[tone]
   const board = new Group()
   root.add(board)
-  const substrate = new Mesh(new BoxGeometry(2.6, 0.1, 2.6), new MeshStandardMaterial({ color: "#2a1c13", roughness: 0.7 }))
+  const substrate = new Mesh(new BoxGeometry(2.6, 0.1, 2.6), new MeshStandardMaterial({ color: "#111a2b", roughness: 0.7 }))
   const traceTop = new Mesh(new PlaneGeometry(2.56, 2.56), new MeshStandardMaterial({ map: traces(p.accent), roughness: 0.6 }))
   traceTop.rotation.x = -Math.PI / 2
   traceTop.position.y = 0.051
@@ -281,12 +281,12 @@ const chip: Build = (root, tone) => {
     }
   board.add(pins)
 
-  const dieMat = new MeshStandardMaterial({ color: "#120c08", roughness: 0.25, metalness: 0.4, emissive: new Color(p.accent), emissiveMap: cores(), emissiveIntensity: 0.6 })
+  const dieMat = new MeshStandardMaterial({ color: "#070a12", roughness: 0.25, metalness: 0.4, emissive: new Color(p.accent), emissiveMap: cores(), emissiveIntensity: 0.6 })
   const die = new Mesh(new BoxGeometry(1.1, 0.08, 1.1), dieMat)
   board.add(die)
   const lid = new Group()
-  const lidBody = new Mesh(new BoxGeometry(1.7, 0.12, 1.7), new MeshStandardMaterial({ color: "#cdbca4", metalness: 0.9, roughness: 0.32 }))
-  const lidTop = new Mesh(new PlaneGeometry(1.6, 1.6), new MeshStandardMaterial({ map: engraving("#38271f"), transparent: true, roughness: 0.5, metalness: 0.4 }))
+  const lidBody = new Mesh(new BoxGeometry(1.7, 0.12, 1.7), new MeshStandardMaterial({ color: "#e0dacd", metalness: 0.9, roughness: 0.32 }))
+  const lidTop = new Mesh(new PlaneGeometry(1.6, 1.6), new MeshStandardMaterial({ map: engraving("#16213a"), transparent: true, roughness: 0.5, metalness: 0.4 }))
   lidTop.rotation.x = -Math.PI / 2
   lidTop.position.y = 0.061
   lid.add(lidBody, lidTop)
@@ -577,8 +577,8 @@ export function AiScene({
     const pmrem = new PMREMGenerator(renderer)
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
     scene.environment = env
-    scene.add(new HemisphereLight(0xfff1dc, 0x2a1c13, tone === "dark" ? 0.9 : 1.3))
-    const key = new DirectionalLight(0xffe2b8, 2.2)
+    scene.add(new HemisphereLight(0xefebe2, 0x111a2b, tone === "dark" ? 0.9 : 1.3))
+    const key = new DirectionalLight(0xa9b7d0, 2.2)
     key.position.set(3, 5, 4)
     scene.add(key)
 

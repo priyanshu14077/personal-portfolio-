@@ -308,7 +308,7 @@ const toRGB = (color: string, fallback: RGB | null): RGB | null => {
   }
   if (!probe) return fallback
   probe.clearRect(0, 0, 1, 1)
-  probe.fillStyle = "rgba(0,0,0,0)"
+  probe.fillStyle = "rgba(0, 0, 0,0)"
   probe.fillStyle = color
   probe.fillRect(0, 0, 1, 1)
   const d = probe.getImageData(0, 0, 1, 1).data
@@ -1374,7 +1374,7 @@ export default function ContributionSkyline({
                   style={{
                     background: c,
                     outlineColor: "var(--color-foreground, #171717)",
-                    boxShadow: "inset 0 0 0 1px rgba(127,127,127,0.12)",
+                    boxShadow: "inset 0 0 0 1px rgba(127, 127, 127,0.12)",
                   }}
                 />
               ))}

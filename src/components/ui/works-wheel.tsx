@@ -139,7 +139,7 @@ function DetailPanel({
     <aside
       aria-live="polite"
       className={cn(
-        "border-foreground/15 bg-background/90 text-foreground absolute z-[200] rounded-lg border p-7 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md",
+        "border-foreground/15 bg-background/90 text-foreground absolute z-[200] rounded-lg border p-7 shadow-[0_24px_60px_-24px_rgba(0, 0, 0,0.8)] backdrop-blur-md",
         sheet
           ? "inset-x-3 bottom-16 max-h-[48%] overflow-y-auto"
           : cn(

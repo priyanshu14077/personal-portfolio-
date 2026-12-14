@@ -1,5 +1,6 @@
 import { useRef } from "react"
 
+import { ChapterMark } from "@/components/espresso/chapter"
 import { AiScene, type AiControls } from "@/components/espresso/ai-scene"
 import { gsap, reducedMotion, RollText, useGsap } from "@/components/espresso/motion"
 import { photos, type PhotoKey } from "@/data/photos"
@@ -137,7 +138,8 @@ export function Achievements({ items }: { items: Achievement[] }) {
         />
         <div className="flex items-baseline justify-between">
           <h2 id="proof-title" className="text-[clamp(11px,0.9vw,13px)] tracking-[0.2em] text-walnut uppercase">
-            Measured in production
+            <ChapterMark id="proof" className="text-walnut" />
+            <span className="sr-only">Measured in production</span>
           </h2>
           <p aria-hidden className="flex text-[clamp(11px,0.9vw,13px)] text-walnut tabular-nums">
             <span className="relative inline-block h-[1.3em] w-[2ch] overflow-hidden">

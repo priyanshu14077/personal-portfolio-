@@ -6,8 +6,8 @@ import { GITHUB_USER } from "@/data/resume"
 
 // Low → high activity, roasted up the espresso palette: walnut through caramel and sand to cream.
 const POSTCARD_PALETTE = {
-  light: ["#d2b99a", "#a87b56", "#684735", "#38271f"],
-  dark: ["#3a281e", "#684735", "#a87b56", "#f3e9d9"],
+  light: ["#a9b7d0", "#3a4d75", "#3a4d75", "#16213a"],
+  dark: ["#111a2b", "#3a4d75", "#3a4d75", "#efebe2"],
 }
 
 type Contributions = typeof snapshot
@@ -34,10 +34,10 @@ export function GithubSkyline() {
     <section
       id="commits"
       aria-labelledby="commits-title"
-      className="w-full bg-[#0d0a08] px-5 py-32 text-[#f3e9d9] sm:px-10"
+      className="w-full bg-[#070a12] px-5 py-32 text-[#efebe2] sm:px-10"
     >
       <div className="mx-auto w-full max-w-[980px]">
-        <p className="text-[15px] font-medium text-[#d2b99a]">Off the clock</p>
+        <p className="text-[15px] font-medium text-[#a9b7d0]">Off the clock</p>
         <h2
           id="commits-title"
           className="mt-3 mb-14 font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-[1.15] font-medium tracking-[-0.03em]"
@@ -54,7 +54,7 @@ export function GithubSkyline() {
               href={`https://github.com/${GITHUB_USER}`}
               target="_blank"
               rel="noreferrer"
-              className="underline decoration-[#8b5e3c] underline-offset-4 hover:text-[#d2b99a]"
+              className="underline decoration-[#3a4d75] underline-offset-4 hover:text-[#a9b7d0]"
             >
               github.com/{GITHUB_USER}
             </a>

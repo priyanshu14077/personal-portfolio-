@@ -11,10 +11,10 @@ type Stop = { id: string; label: string; icon: LucideIcon }
 
 const STOPS: Stop[] = [
   { id: "top", label: "Home", icon: Home },
-  { id: "about", label: "About", icon: User },
-  { id: "work", label: "Work", icon: Layers },
-  { id: "journey", label: "Journey", icon: Route },
-  { id: "writing", label: "Writing", icon: BookOpen },
+  { id: "work", label: "Field record", icon: Layers },
+  { id: "about", label: "The engineer", icon: User },
+  { id: "journey", label: "Field log", icon: Route },
+  { id: "writing", label: "Field notes", icon: BookOpen },
 ]
 
 /** Which stop the reader is on: the last section whose top has passed the upper third of the screen. */
@@ -94,7 +94,7 @@ export function EspressoNav({ name }: { name: string }) {
         <div
           data-nav-in
           onMouseLeave={() => setHover(null)}
-          className="relative flex items-center border border-white/50 bg-paper/80 p-[max(4px,0.4vw)] shadow-[0_0.8vw_2.4vw_rgba(20,12,8,0.22)] backdrop-blur-md"
+          className="relative flex items-center border border-white/50 bg-paper/80 p-[max(4px,0.4vw)] shadow-[0_0.8vw_2.4vw_rgba(7, 10, 18,0.22)] backdrop-blur-md"
         >
           <span
             ref={indicator}
@@ -130,7 +130,7 @@ export function EspressoNav({ name }: { name: string }) {
           <span
             ref={label}
             aria-hidden
-            className="pointer-events-none invisible absolute top-full left-0 mt-2 -translate-x-1/2 bg-paper/90 px-2 py-1 text-[11px] whitespace-nowrap text-ink opacity-0 shadow-[0_6px_18px_rgba(20,12,8,0.25)]"
+            className="pointer-events-none invisible absolute top-full left-0 mt-2 -translate-x-1/2 bg-paper/90 px-2 py-1 text-[11px] whitespace-nowrap text-ink opacity-0 shadow-[0_6px_18px_rgba(7, 10, 18,0.25)]"
           >
             {STOPS[shown].label}
           </span>
@@ -140,7 +140,7 @@ export function EspressoNav({ name }: { name: string }) {
           href={BOOKING_URL}
           target="_blank"
           rel="noreferrer"
-          className="roll hidden items-center border border-white/50 bg-paper/80 px-[max(14px,1.2vw)] text-[clamp(12px,0.95vw,14px)] text-ink shadow-[0_0.8vw_2.4vw_rgba(20,12,8,0.22)] backdrop-blur-md transition-colors hover:bg-paper sm:flex"
+          className="roll hidden items-center border border-white/50 bg-paper/80 px-[max(14px,1.2vw)] text-[clamp(12px,0.95vw,14px)] text-ink shadow-[0_0.8vw_2.4vw_rgba(7, 10, 18,0.22)] backdrop-blur-md transition-colors hover:bg-paper sm:flex"
         >
           <RollText text="Book a call" />
         </a>
