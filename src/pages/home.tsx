@@ -14,6 +14,7 @@ import { EspressoNav } from "@/components/espresso/nav"
 import { EspressoQuote } from "@/components/espresso/quote"
 import { Toolkit } from "@/components/espresso/toolkit"
 import { Writing } from "@/components/espresso/writing"
+import { OrbitHero } from "@/components/ui/orbit-cards-hero"
 import { ParallaxComponent } from "@/components/ui/parallax-scrolling"
 import { resume } from "@/data/resume"
 
@@ -80,6 +81,9 @@ export default function HomePage() {
       <div aria-hidden className="ep-grain pointer-events-none fixed inset-0 z-[150]" />
       <EspressoNav name={short} />
       <ChapterRail />
+
+      {/* Opening: the orbit-of-cards hero. The thesis hero follows it. */}
+      <OrbitHero className="relative z-10" />
 
       {/* Hook: the thesis in one breath. */}
       <EspressoHero
