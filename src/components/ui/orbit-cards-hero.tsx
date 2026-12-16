@@ -56,6 +56,8 @@ const CSS = `
 .oh .pn.tile{background:#ccc center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
 .oh .pn.drk{background:linear-gradient(90deg,#2c2c2c,#8d8d8d 65%,#d9d9d7)}
 .oh .pn .ct{position:absolute;inset:0;transition:opacity .35s}
+.oh .bk .pn .ct{opacity:0}
+.oh .bk .pn,.oh .bk .pn.tile,.oh .bk .pn.drk{background:#ebebe9!important;box-shadow:none}
 .oh .pn i{position:absolute;left:20px;top:50%;width:27px;height:27px;margin-top:-13.5px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .oh .pn i svg{width:13px;height:13px}
 .oh .pn b{position:absolute;left:58px;font-size:19.5px;font-weight:500;letter-spacing:-.025em;color:#191919;line-height:20px}
@@ -137,7 +139,7 @@ export function OrbitHero({
     const spin = spinRef.current!;
     const R = 339, MAXSTEP = 3.4, SPEED = 360 / ringSeconds;
     spin.innerHTML = "";
-    P.forEach((p) => {
+    const panels = P.map((p) => {
       const phi = p[0], arc = p[1], y = p[2], H = p[3], n = Math.ceil(arc / MAXSTEP), d = arc / n, rad = Math.PI / 180,
         W = R * arc * rad, slice = W / n, chord = 2 * R * Math.sin(d * rad / 2) + 1.2, el = document.createElement("div");
       let html = "";
@@ -147,9 +149,11 @@ export function OrbitHero({
         html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(i * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(p, W.toFixed(1), H) + '</div></div>';
       }
       el.innerHTML = html; spin.appendChild(el);
+      return { el, phi, back: null as boolean | null };
     });
     const place = (a: number) => {
       spin.style.transform = "rotateY(" + a.toFixed(2) + "deg)";
+      panels.forEach((p) => { const b = Math.cos((p.phi + a) * Math.PI / 180) < 0.02; if (b !== p.back) { p.back = b; p.el.classList.toggle("bk", b); } });
     };
     place(0);
     let raf = 0;
