@@ -6,6 +6,9 @@ import { useLayoutEffect, useRef } from "react";
 
 const IMG = {
   man: "https://cdn.21st.dev/video-assets/user_301d0tM3ttjC11Mt7h14MfjnxiI/b67bebc2-a070-486b-9ef5-9a4a3fbb885c.webp",
+  m: "/projects/veridoc.jpg",
+  n: "/projects/proploy.jpg",
+  h: "/projects/dunne.jpg",
 };
 
 // The design is a fixed 1440x981 stage; it is scaled to the section's width.
@@ -60,6 +63,28 @@ const CSS = `
 .oh .ic-g{background:linear-gradient(150deg,#e2fc94,#acdf40)}.oh .ic-p{background:linear-gradient(150deg,#d2c3ff,#9c84f4)}.oh .ic-o{background:linear-gradient(150deg,#ffc996,#ff964a)}.oh .ic-b{background:linear-gradient(150deg,#b9d4ff,#5e8ff0)}.oh .ic-k{background:linear-gradient(150deg,#ffc0d2,#ef6f98)}.oh .ic-t{background:linear-gradient(150deg,#a8f0de,#38c4a2)}
 `;
 
+const CHAT = '<svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="#fff"/></svg>';
+type CardInfo = [icon: string, title: string, text: string, hazy?: string];
+type Panel =
+  | [number, number, number, number, "card", CardInfo]
+  | [number, number, number, number, "tile", keyof typeof IMG]
+  | [number, number, number, number, "glass" | "drk"];
+// [angle, arc, y, height, kind, extra]
+const P: Panel[] = [[-18.1,33.5,-34.3,84.2,'card',['ic-g','Veridoc','535 of 536 fields read right.']],
+  [-4.9,29.2,102,74.5,'card',['ic-p','Proploy','Cloud Run bill −90%.']],
+  [47.3,38.9,43.6,74.1,'card',['ic-o','Dunne','99.99% uptime, sole engineer.']],
+  [-41.5,29.6,86.4,89.7,'tile','m'],[44.3,29,157.6,75.6,'tile','n'],
+  [-103.8,24,-30,92,'card',['ic-b','Orqen','A judge for AI agents.']],[112.6,20.8,-22,90,'drk'],[-105.2,21,90.9,73,'tile','h'],
+  [-127.3,16,72.5,78,'glass'],[115.5,25,120,70,'card',['ic-k','Spec','Workflow, written down.']],[150,22,-30,92,'card',['ic-t','Ship','AWS and GCP.']],
+  [178,26,70,84,'tile','m'],[-150,22,-25,100,'glass'],[-175,18,150,50,'glass']];
+
+function inner(p: Panel, W: string, H: number) {
+  if (p[4] === 'card') { const x = p[5]; const hz = x[3] ? 'background:linear-gradient(90deg,rgba(251,251,250,.96) 38%,rgba(251,251,250,.3)),url(' + IMG.h + ') center/cover;' : '';
+    return '<div class="pn glass" style="width:' + W + 'px;height:' + H + 'px;' + hz + '"><div class="ct"><i class="' + x[0] + '">' + CHAT + '</i><b style="top:' + (H / 2 - 21) + 'px">' + x[1] + '</b><small style="top:' + (H / 2 + 4) + 'px">' + x[2] + '</small></div></div>'; }
+  if (p[4] === 'tile') return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background-image:url(' + IMG[p[5]] + ');background-position:' + (p[5] === 'n' ? '70% 100%' : '50% 40%') + '"></div>';
+  return '<div class="pn ' + p[4] + '" style="width:' + W + 'px;height:' + H + 'px"></div>';
+}
+
 const Arrow = ({ d }: { d: string }) => (
   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
@@ -101,6 +126,25 @@ export function OrbitHero({
     const ro = new ResizeObserver(([e]) => el.style.setProperty("--oh-s", String(e.contentRect.width / 1440)));
     ro.observe(el);
     return () => ro.disconnect();
+  }, []);
+
+  // A ring of curved glass panels around the head. Each panel is cut into thin vertical strips placed on a
+  // cylinder (R), so it bends. The ring is tilted (pitch/roll on .orb) and seen from below.
+  useLayoutEffect(() => {
+    const spin = spinRef.current!;
+    const R = 339, MAXSTEP = 3.4;
+    spin.innerHTML = "";
+    P.forEach((p) => {
+      const phi = p[0], arc = p[1], y = p[2], H = p[3], n = Math.ceil(arc / MAXSTEP), d = arc / n, rad = Math.PI / 180,
+        W = R * arc * rad, slice = W / n, chord = 2 * R * Math.sin(d * rad / 2) + 1.2, el = document.createElement("div");
+      let html = "";
+      el.className = "pnl";
+      for (let i = 0; i < n; i++) {
+        const a = phi - arc / 2 + d * (i + .5);
+        html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(i * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(p, W.toFixed(1), H) + '</div></div>';
+      }
+      el.innerHTML = html; spin.appendChild(el);
+    });
   }, []);
 
   const sub = subtitle.split("\n");
