@@ -12,6 +12,7 @@ const IMG = {
 };
 // Project marks for the small circle stacks: initial + colour.
 const CLOUD_MARKS: [string, string][] = [["AWS", "#ff9900"], ["GCP", "#4285f4"], ["AI", "#d97757"]];
+const PROJECT_MARKS: [string, string][] = [["P", "#9c84f4"], ["D", "#ff964a"], ["E", "#38c4a2"], ["V", "#5e8ff0"]];
 
 // The design is a fixed 1440x981 stage; it is scaled to the section's width.
 const CSS = `
@@ -92,6 +93,13 @@ const CSS = `
 .oh .badge .orb{width:90px;height:90px;animation:oh-spin 22s linear infinite}
 .oh .badge text{font-family:Inter,sans-serif;font-size:8.6px;font-weight:600;letter-spacing:.2em;fill:#232323}
 .oh .badge .star{position:absolute;left:30.5px;top:30.5px;width:29px;height:29px}
+
+/* corners */
+.oh .tl-line{left:84px;top:731px;width:29px;height:2px;background:#d9d7d2;border-radius:1px}
+.oh .trusted{left:84px;top:747px;font-size:15.5px;line-height:19.5px;color:#8b8a87;letter-spacing:-.01em}
+.oh .avs{left:84px;top:803px;display:flex}
+.oh .avs i{width:32px;height:32px;border-radius:50%;background:#bbb center/cover;box-shadow:0 0 0 2.5px #fbfaf7;margin-right:-8px}
+.oh .avs .plus{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:300;color:#1d1d1d;box-shadow:0 6px 16px -6px rgba(0,0,0,.22),0 0 0 2.5px #fbfaf7;filter:none}
 @keyframes oh-floatA{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-1.2deg}}
 @keyframes oh-floatB{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:1.4deg}}
 @keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
@@ -251,6 +259,10 @@ export function OrbitHero({
             <text><textPath href="#oh-circ" startOffset="0" textLength="222">FORWARD DEPLOYED • AI ENGINEER —</textPath></text></svg>
           <svg className="star" viewBox="-15 -15 30 30"><path d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z" fill="#141414" /></svg>
         </div>
+
+        <span className="abs tl-line corner" />
+        <p className="abs trusted corner">3 client deployments,<br />measured in production.</p>
+        <div className="abs avs">{PROJECT_MARKS.map(([t, c]) => <i key={t} style={{ background: c }}>{t}</i>)}<a className="plus" href="#work" aria-label="See the work">+</a></div>
       </div>
     </section>
   );
