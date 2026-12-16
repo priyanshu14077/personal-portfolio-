@@ -11,13 +11,19 @@ const CSS = `
 .oh .oh-stage{position:absolute;left:0;top:0;width:1440px;height:981px;transform:scale(var(--oh-s,1));transform-origin:0 0;font-family:Inter,system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left;font-weight:400}
 .oh a{color:inherit;text-decoration:none}
 .oh .abs{position:absolute}
+
+/* nav */
+.oh .logo{left:84px;top:30px;font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:28px}
+.oh .logo sup{font-size:10px;font-weight:500;vertical-align:top;position:relative;top:-1px;margin-left:1px;line-height:inherit}
 `;
 
 export interface OrbitHeroProps {
+  brand?: string;
   className?: string;
 }
 
 export function OrbitHero({
+  brand = "Priyanshu Kumar",
   className,
 }: OrbitHeroProps) {
   const root = useRef<HTMLElement>(null);
@@ -34,6 +40,7 @@ export function OrbitHero({
     <section ref={root} className={"oh" + (className ? " " + className : "")}>
       <style>{CSS}</style>
       <div className="oh-stage">
+        <a className="abs logo in-nav">{brand}<sup>°</sup></a>
       </div>
     </section>
   );
