@@ -29,6 +29,9 @@ const CSS = `
 .oh .h1 .l1{display:block;font-weight:500;font-size:101.8px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.077em;word-spacing:.09em;transform:translateX(-4.5px) scaleX(.935)}
 .oh .h1 .l2{display:block;font-style:italic;font-weight:400;font-size:98.4px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.072em;word-spacing:.09em;transform:translateX(2.5px) scaleX(.987)}
 .oh .sub{left:0;right:0;top:325px;text-align:center;font-size:16.5px;line-height:21.5px;color:#8b8a87;letter-spacing:-.01em}
+.oh .btn{top:392px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15.5px;font-weight:500;letter-spacing:-.015em;cursor:pointer}
+.oh .go{left:541px;width:180px;background:#141414;color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.oh .go:hover svg{transform:translateX(3px)}
 `;
 
 const Arrow = ({ d }: { d: string }) => (
@@ -41,6 +44,8 @@ export interface OrbitHeroProps {
   titleLine2?: string;
   /** Use "\n" for the line break. */
   subtitle?: string;
+  primaryCta?: string;
+  primaryHref?: string;
   appCta?: string;
   appHref?: string;
   className?: string;
@@ -51,6 +56,8 @@ export function OrbitHero({
   titleLine1 = "From demo",
   titleLine2 = "to production.",
   subtitle = "Forward deployed engineer. I embed with the team that owns the problem\nand carry the AI into production on AWS and GCP.",
+  primaryCta = "See the work",
+  primaryHref = "#work",
   appCta = "Book a call",
   appHref = "#",
   className,
@@ -76,6 +83,7 @@ export function OrbitHero({
 
         <h1 className="abs h1"><span className="l1">{titleLine1}</span><span className="l2">{titleLine2}</span></h1>
         <p className="abs sub">{sub.map((l, i) => (<span key={i}>{i > 0 && <br />}{l}</span>))}</p>
+        <a className="abs btn go" href={primaryHref}>{primaryCta} <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" /></a>
       </div>
     </section>
   );
