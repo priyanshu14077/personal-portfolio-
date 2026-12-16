@@ -28,6 +28,7 @@ const CSS = `
 .oh .h1{left:0;right:0;top:131px;text-align:center;font-family:Newsreader,serif;color:#121212}
 .oh .h1 .l1{display:block;font-weight:500;font-size:101.8px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.077em;word-spacing:.09em;transform:translateX(-4.5px) scaleX(.935)}
 .oh .h1 .l2{display:block;font-style:italic;font-weight:400;font-size:98.4px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.072em;word-spacing:.09em;transform:translateX(2.5px) scaleX(.987)}
+.oh .sub{left:0;right:0;top:325px;text-align:center;font-size:16.5px;line-height:21.5px;color:#8b8a87;letter-spacing:-.01em}
 `;
 
 const Arrow = ({ d }: { d: string }) => (
@@ -38,6 +39,8 @@ export interface OrbitHeroProps {
   brand?: string;
   titleLine1?: string;
   titleLine2?: string;
+  /** Use "\n" for the line break. */
+  subtitle?: string;
   appCta?: string;
   appHref?: string;
   className?: string;
@@ -47,6 +50,7 @@ export function OrbitHero({
   brand = "Priyanshu Kumar",
   titleLine1 = "From demo",
   titleLine2 = "to production.",
+  subtitle = "Forward deployed engineer. I embed with the team that owns the problem\nand carry the AI into production on AWS and GCP.",
   appCta = "Book a call",
   appHref = "#",
   className,
@@ -61,6 +65,7 @@ export function OrbitHero({
     return () => ro.disconnect();
   }, []);
 
+  const sub = subtitle.split("\n");
   return (
     <section ref={root} className={"oh" + (className ? " " + className : "")}>
       <style>{CSS}</style>
@@ -70,6 +75,7 @@ export function OrbitHero({
         <a className="abs app in-nav" href={appHref} target="_blank" rel="noreferrer">{appCta} <Arrow d="M3 9L9 3M4 3h5v5" /></a>
 
         <h1 className="abs h1"><span className="l1">{titleLine1}</span><span className="l2">{titleLine2}</span></h1>
+        <p className="abs sub">{sub.map((l, i) => (<span key={i}>{i > 0 && <br />}{l}</span>))}</p>
       </div>
     </section>
   );
