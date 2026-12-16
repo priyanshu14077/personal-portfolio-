@@ -108,11 +108,17 @@ const CSS = `
 @keyframes oh-rise{from{opacity:0;translate:0 18px;filter:blur(12px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 @keyframes oh-drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 @keyframes oh-head{from{opacity:0;transform:translateY(70px) scale(.96);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+@keyframes oh-popL{from{opacity:0;transform:rotate(-16deg) translate(-30px,20px) scale(.86);filter:blur(8px)}to{opacity:1;transform:rotate(-6deg);filter:none}}
+@keyframes oh-popR{from{opacity:0;transform:rotate(18deg) translate(30px,20px) scale(.86);filter:blur(8px)}to{opacity:1;transform:rotate(8deg);filter:none}}
 @keyframes oh-floatA{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-1.2deg}}
 @keyframes oh-floatB{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:1.4deg}}
+@keyframes oh-draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
 @keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
 @keyframes oh-spin{to{transform:rotate(360deg)}}
 @keyframes oh-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+@keyframes oh-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes oh-ringin{from{transform:translateY(60px) scale(.72)}to{transform:none}}
+@keyframes oh-facein{from{opacity:0}to{opacity:1}}
 
 .oh .in-nav{animation:oh-drop .8s cubic-bezier(.2,.8,.2,1) .1s both}
 .oh .h1 .l1{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) .25s both}
@@ -121,9 +127,18 @@ const CSS = `
 .oh .go{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .78s both}
 .oh .watch{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .86s both}
 .oh .man{animation:oh-head 1.5s cubic-bezier(.2,.8,.2,1) .45s both}
+.oh .ringwrap{animation:oh-ringin 1.8s cubic-bezier(.2,.8,.2,1) .7s both}
+.oh .st,.oh .path{animation:oh-facein 1.2s ease .9s both}
+.oh .cardL{animation:oh-popL 1.1s cubic-bezier(.2,1.25,.35,1) 1.05s both}
+.oh .cardR{animation:oh-popR 1.1s cubic-bezier(.2,1.25,.35,1) 1.2s both}
 .oh .cardL .float{animation:oh-floatA 6s ease-in-out 2.2s infinite}
 .oh .cardR .float{animation:oh-floatB 6.8s ease-in-out 2.6s infinite}
 .oh .float{position:absolute;inset:0;border-radius:inherit}
+.oh .lines .base{stroke-dasharray:var(--len);animation:oh-draw 1.3s cubic-bezier(.5,0,.2,1) 1.5s both}
+.oh .badge{animation:oh-pop .9s cubic-bezier(.2,1.3,.4,1) 1s both}
+.oh .corner{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) 1.25s both}
+.oh .avs i{animation:oh-pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.oh .avs i:nth-child(1){animation-delay:1.4s}.oh .avs i:nth-child(2){animation-delay:1.48s}.oh .avs i:nth-child(3){animation-delay:1.56s}.oh .avs i:nth-child(4){animation-delay:1.64s}.oh .avs i:nth-child(5){animation-delay:1.74s}
 
 /* screenshots and ?still: show the settled design */
 .oh.still *,.oh.still *::before{animation:none!important}
