@@ -115,6 +115,7 @@ const CSS = `
 @keyframes oh-draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
 @keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
 @keyframes oh-spin{to{transform:rotate(360deg)}}
+@keyframes oh-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(45deg)}}
 @keyframes oh-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
 @keyframes oh-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes oh-ringin{from{transform:translateY(60px) scale(.72)}to{transform:none}}
@@ -136,6 +137,7 @@ const CSS = `
 .oh .float{position:absolute;inset:0;border-radius:inherit}
 .oh .lines .base{stroke-dasharray:var(--len);animation:oh-draw 1.3s cubic-bezier(.5,0,.2,1) 1.5s both}
 .oh .badge{animation:oh-pop .9s cubic-bezier(.2,1.3,.4,1) 1s both}
+.oh .badge .star,.oh .br-star{animation:oh-twinkle 4s ease-in-out 2s infinite}
 .oh .corner{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) 1.25s both}
 .oh .avs i{animation:oh-pop .6s cubic-bezier(.2,1.4,.4,1) both}
 .oh .avs i:nth-child(1){animation-delay:1.4s}.oh .avs i:nth-child(2){animation-delay:1.48s}.oh .avs i:nth-child(3){animation-delay:1.56s}.oh .avs i:nth-child(4){animation-delay:1.64s}.oh .avs i:nth-child(5){animation-delay:1.74s}
