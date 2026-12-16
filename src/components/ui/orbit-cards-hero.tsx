@@ -44,6 +44,9 @@ const CSS = `
 .oh .scene{left:0;top:0;width:1440px;height:981px;perspective:1980px;perspective-origin:907px 747px;pointer-events:none}
 .oh .world{position:absolute;inset:0;transform-style:preserve-3d}
 .oh .man{position:absolute;left:359px;top:462px;width:720px;height:537px;max-width:none;transform:translateZ(0)}
+.oh .ringwrap{position:absolute;left:729px;top:689px;width:0;height:0;transform-style:preserve-3d}
+.oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(15.7deg) rotateZ(-2.8deg)}
+.oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
 `;
 
 const Arrow = ({ d }: { d: string }) => (
@@ -79,6 +82,7 @@ export function OrbitHero({
   className,
 }: OrbitHeroProps) {
   const root = useRef<HTMLElement>(null);
+  const spinRef = useRef<HTMLDivElement>(null);
 
   // Scale the 1440px stage to the section's width.
   useLayoutEffect(() => {
@@ -104,6 +108,7 @@ export function OrbitHero({
 
         <div className="abs scene"><div className="world">
           <img className="man" src={IMG.man} alt="" />
+          <div className="ringwrap"><div className="orb"><div className="spin" ref={spinRef} /></div></div>
         </div></div>
       </div>
     </section>
