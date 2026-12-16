@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type CSSProperties } from "react";
 
 // Fonts: Inter (400-600) and Newsreader (opsz 6..72; roman 500, italic 400) load from Google Fonts in index.html.
 
@@ -64,6 +64,8 @@ const CSS = `
 .oh .pn b{position:absolute;left:58px;font-size:19.5px;font-weight:500;letter-spacing:-.025em;color:#191919;line-height:20px}
 .oh .pn small{position:absolute;left:58px;font-size:10.4px;color:#7d7c79;letter-spacing:-.005em;white-space:nowrap}
 .oh .ic-g{background:linear-gradient(150deg,#e2fc94,#acdf40)}.oh .ic-p{background:linear-gradient(150deg,#d2c3ff,#9c84f4)}.oh .ic-o{background:linear-gradient(150deg,#ffc996,#ff964a)}.oh .ic-b{background:linear-gradient(150deg,#b9d4ff,#5e8ff0)}.oh .ic-k{background:linear-gradient(150deg,#ffc0d2,#ef6f98)}.oh .ic-t{background:linear-gradient(150deg,#a8f0de,#38c4a2)}
+.oh .lines{left:0;top:0;width:1440px;height:981px;pointer-events:none;overflow:visible}
+.oh .lines path{fill:none;stroke:#cfcdc8;stroke-width:1.1}
 
 /* screenshots and ?still: show the settled design */
 .oh.still *,.oh.still *::before{animation:none!important}
@@ -187,6 +189,10 @@ export function OrbitHero({
         <a className="abs btn go" href={primaryHref}>{primaryCta} <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" /></a>
         <a className="abs btn watch" href={secondaryHref}><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 0 }}><path d="M3 9L9 3M4.5 3H9v4.5" /></svg></i>{secondaryCta}</a>
 
+        <svg className="abs lines" viewBox="0 0 1440 981">
+          <path className="base" style={{ "--len": "240" } as CSSProperties} d="M219 446C219 520 262 598 420 612" />
+          <path className="base" style={{ "--len": "230" } as CSSProperties} d="M1216 548C1214 604 1176 646 1016 662" />
+        </svg>
         <div className="abs scene"><div className="world">
           <img className="man" src={IMG.man} alt="" />
           <div className="ringwrap"><div className="orb"><div className="spin" ref={spinRef} /></div></div>
