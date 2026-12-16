@@ -66,9 +66,13 @@ const CSS = `
 .oh .ic-g{background:linear-gradient(150deg,#e2fc94,#acdf40)}.oh .ic-p{background:linear-gradient(150deg,#d2c3ff,#9c84f4)}.oh .ic-o{background:linear-gradient(150deg,#ffc996,#ff964a)}.oh .ic-b{background:linear-gradient(150deg,#b9d4ff,#5e8ff0)}.oh .ic-k{background:linear-gradient(150deg,#ffc0d2,#ef6f98)}.oh .ic-t{background:linear-gradient(150deg,#a8f0de,#38c4a2)}
 .oh .lines{left:0;top:0;width:1440px;height:981px;pointer-events:none;overflow:visible}
 .oh .lines path{fill:none;stroke:#cfcdc8;stroke-width:1.1}
+.oh .lines .pulse{stroke:#8f8d88;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:26 600;animation:oh-pulse 5.5s cubic-bezier(.45,0,.3,1) 2.6s infinite both}
+.oh .lines .pulse.r{animation-delay:4.4s}
+@keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
 
 /* screenshots and ?still: show the settled design */
 .oh.still *,.oh.still *::before{animation:none!important}
+.oh.still .lines .pulse{display:none}
 `;
 
 const CHAT = '<svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="#fff"/></svg>';
@@ -192,6 +196,8 @@ export function OrbitHero({
         <svg className="abs lines" viewBox="0 0 1440 981">
           <path className="base" style={{ "--len": "240" } as CSSProperties} d="M219 446C219 520 262 598 420 612" />
           <path className="base" style={{ "--len": "230" } as CSSProperties} d="M1216 548C1214 604 1176 646 1016 662" />
+          <path className="pulse" d="M219 446C219 520 262 598 420 612" />
+          <path className="pulse r" d="M1216 548C1214 604 1176 646 1016 662" />
         </svg>
         <div className="abs scene"><div className="world">
           <img className="man" src={IMG.man} alt="" />
