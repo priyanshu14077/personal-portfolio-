@@ -23,6 +23,11 @@ const CSS = `
 .oh .app{left:1224px;top:26px;width:133px;height:38px;border-radius:19px;background:#151515;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:500;letter-spacing:-.01em}
 .oh .app svg,.oh .btn svg{width:12px;height:12px;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
 .oh .app:hover svg{transform:translate(2px,-2px)}
+
+/* headline */
+.oh .h1{left:0;right:0;top:131px;text-align:center;font-family:Newsreader,serif;color:#121212}
+.oh .h1 .l1{display:block;font-weight:500;font-size:101.8px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.077em;word-spacing:.09em;transform:translateX(-4.5px) scaleX(.935)}
+.oh .h1 .l2{display:block;font-style:italic;font-weight:400;font-size:98.4px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.072em;word-spacing:.09em;transform:translateX(2.5px) scaleX(.987)}
 `;
 
 const Arrow = ({ d }: { d: string }) => (
@@ -31,6 +36,8 @@ const Arrow = ({ d }: { d: string }) => (
 
 export interface OrbitHeroProps {
   brand?: string;
+  titleLine1?: string;
+  titleLine2?: string;
   appCta?: string;
   appHref?: string;
   className?: string;
@@ -38,6 +45,8 @@ export interface OrbitHeroProps {
 
 export function OrbitHero({
   brand = "Priyanshu Kumar",
+  titleLine1 = "From demo",
+  titleLine2 = "to production.",
   appCta = "Book a call",
   appHref = "#",
   className,
@@ -59,6 +68,8 @@ export function OrbitHero({
         <a className="abs logo in-nav">{brand}<sup>°</sup></a>
         <nav className="abs menu in-nav"><a href="#work" className="on">Work</a><a href="#about">The engineer</a><a href="#journey">Field log</a><a href="#writing">Notes</a></nav>
         <a className="abs app in-nav" href={appHref} target="_blank" rel="noreferrer">{appCta} <Arrow d="M3 9L9 3M4 3h5v5" /></a>
+
+        <h1 className="abs h1"><span className="l1">{titleLine1}</span><span className="l2">{titleLine2}</span></h1>
       </div>
     </section>
   );
