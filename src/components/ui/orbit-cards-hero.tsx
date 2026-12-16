@@ -4,6 +4,10 @@ import { useLayoutEffect, useRef } from "react";
 
 // Fonts: Inter (400-600) and Newsreader (opsz 6..72; roman 500, italic 400) load from Google Fonts in index.html.
 
+const IMG = {
+  man: "https://cdn.21st.dev/video-assets/user_301d0tM3ttjC11Mt7h14MfjnxiI/b67bebc2-a070-486b-9ef5-9a4a3fbb885c.webp",
+};
+
 // The design is a fixed 1440x981 stage; it is scaled to the section's width.
 const CSS = `
 :where(.oh *){box-sizing:border-box;margin:0;padding:0}
@@ -35,6 +39,11 @@ const CSS = `
 .oh .watch{left:736px;width:160px;background:#fdfcfa;box-shadow:inset 0 0 0 1px #ecebe7,0 6px 18px -12px rgba(0,0,0,.18)}
 .oh .watch i{width:21px;height:21px;border-radius:50%;background:#141414;display:grid;place-items:center}
 .oh .watch i svg{width:8px;height:8px;margin-left:1.5px}
+
+/* centre: the head in its orbit of cards */
+.oh .scene{left:0;top:0;width:1440px;height:981px;perspective:1980px;perspective-origin:907px 747px;pointer-events:none}
+.oh .world{position:absolute;inset:0;transform-style:preserve-3d}
+.oh .man{position:absolute;left:359px;top:462px;width:720px;height:537px;max-width:none;transform:translateZ(0)}
 `;
 
 const Arrow = ({ d }: { d: string }) => (
@@ -92,6 +101,10 @@ export function OrbitHero({
         <p className="abs sub">{sub.map((l, i) => (<span key={i}>{i > 0 && <br />}{l}</span>))}</p>
         <a className="abs btn go" href={primaryHref}>{primaryCta} <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" /></a>
         <a className="abs btn watch" href={secondaryHref}><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 0 }}><path d="M3 9L9 3M4.5 3H9v4.5" /></svg></i>{secondaryCta}</a>
+
+        <div className="abs scene"><div className="world">
+          <img className="man" src={IMG.man} alt="" />
+        </div></div>
       </div>
     </section>
   );
