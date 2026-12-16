@@ -100,6 +100,9 @@ const CSS = `
 .oh .avs{left:84px;top:803px;display:flex}
 .oh .avs i{width:32px;height:32px;border-radius:50%;background:#bbb center/cover;box-shadow:0 0 0 2.5px #fbfaf7;margin-right:-8px}
 .oh .avs .plus{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:300;color:#1d1d1d;box-shadow:0 6px 16px -6px rgba(0,0,0,.22),0 0 0 2.5px #fbfaf7;filter:none}
+.oh .br-star{left:1271px;top:771px;width:22px;height:24px}
+.oh .br-line{left:1224px;top:814px;width:28px;height:2px;background:#d9d7d2;border-radius:1px}
+.oh .calm{left:1270px;top:810px;font-size:16.2px;line-height:18.5px;color:#8b8a87;letter-spacing:-.01em}
 @keyframes oh-floatA{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-1.2deg}}
 @keyframes oh-floatB{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:1.4deg}}
 @keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
@@ -263,6 +266,10 @@ export function OrbitHero({
         <span className="abs tl-line corner" />
         <p className="abs trusted corner">3 client deployments,<br />measured in production.</p>
         <div className="abs avs">{PROJECT_MARKS.map(([t, c]) => <i key={t} style={{ background: c }}>{t}</i>)}<a className="plus" href="#work" aria-label="See the work">+</a></div>
+
+        <svg className="abs br-star" viewBox="-11 -12 22 24"><path d="M0-12C.8-3.2 2.4-1.2 10 0C2.4 1.2.8 3.2 0 12C-.8 3.2-2.4 1.2-10 0C-2.4-1.2-.8-3.2 0-12Z" fill="#141414" /></svg>
+        <span className="abs br-line corner" />
+        <p className="abs calm corner">Based in<br />New Delhi, India.</p>
       </div>
     </section>
   );
