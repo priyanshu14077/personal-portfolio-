@@ -50,6 +50,7 @@ const CSS = `
 .oh .ringwrap{position:absolute;left:729px;top:689px;width:0;height:0;transform-style:preserve-3d}
 .oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(15.7deg) rotateZ(-2.8deg)}
 .oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.oh .path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(30,30,30,.15);clip-path:inset(0 0 50% 0)}
 .oh .st{position:absolute;overflow:hidden;transition:opacity .5s}
 .oh .pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden}
 .oh .pn.glass{background:linear-gradient(100deg,#efefed,#f8f8f7 42%,#e3e3e1);box-shadow:inset 0 0 0 1px #fff,inset 0 -14px 24px rgba(0,0,0,.04)}
@@ -143,6 +144,10 @@ export function OrbitHero({
     if (navigator.webdriver || /[?&]still/.test(location.search)) rootEl.classList.add("still");
     const R = 339, MAXSTEP = 3.4, SPEED = 360 / ringSeconds;
     spin.innerHTML = "";
+    spin.parentNode!.querySelector(".path")?.remove();
+    const path = document.createElement("div"); path.className = "path";
+    path.style.cssText = "width:" + 2 * (R + 3) + "px;height:" + 2 * (R + 3) + "px;left:" + -(R + 3) + "px;top:" + -(R + 3) + "px;transform:translateY(-52px) rotateX(90deg)";
+    spin.parentNode!.insertBefore(path, spin);
     const panels = P.map((p) => {
       const phi = p[0], arc = p[1], y = p[2], H = p[3], n = Math.ceil(arc / MAXSTEP), d = arc / n, rad = Math.PI / 180,
         W = R * arc * rad, slice = W / n, chord = 2 * R * Math.sin(d * rad / 2) + 1.2, el = document.createElement("div");
@@ -160,12 +165,12 @@ export function OrbitHero({
       panels.forEach((p) => { const b = Math.cos((p.phi + a) * Math.PI / 180) < 0.02; if (b !== p.back) { p.back = b; p.el.classList.toggle("bk", b); } });
     };
     place(0);
-    if (rootEl.classList.contains("still")) return;
+    if (rootEl.classList.contains("still")) return () => path.remove();
     let raf = 0;
     const t0 = performance.now();
     const f = (now: number) => { place((now - t0) / 1000 * SPEED); raf = requestAnimationFrame(f); };
     f(t0);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); path.remove(); };
   }, [ringSeconds]);
 
   const sub = subtitle.split("\n");
