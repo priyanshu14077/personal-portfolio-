@@ -63,6 +63,9 @@ const CSS = `
 .oh .pn b{position:absolute;left:58px;font-size:19.5px;font-weight:500;letter-spacing:-.025em;color:#191919;line-height:20px}
 .oh .pn small{position:absolute;left:58px;font-size:10.4px;color:#7d7c79;letter-spacing:-.005em;white-space:nowrap}
 .oh .ic-g{background:linear-gradient(150deg,#e2fc94,#acdf40)}.oh .ic-p{background:linear-gradient(150deg,#d2c3ff,#9c84f4)}.oh .ic-o{background:linear-gradient(150deg,#ffc996,#ff964a)}.oh .ic-b{background:linear-gradient(150deg,#b9d4ff,#5e8ff0)}.oh .ic-k{background:linear-gradient(150deg,#ffc0d2,#ef6f98)}.oh .ic-t{background:linear-gradient(150deg,#a8f0de,#38c4a2)}
+
+/* screenshots and ?still: show the settled design */
+.oh.still *,.oh.still *::before{animation:none!important}
 `;
 
 const CHAT = '<svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="#fff"/></svg>';
@@ -136,7 +139,8 @@ export function OrbitHero({
   // A ring of curved glass panels around the head. Each panel is cut into thin vertical strips placed on a
   // cylinder (R), so it bends. The ring is tilted (pitch/roll on .orb) and seen from below.
   useLayoutEffect(() => {
-    const spin = spinRef.current!;
+    const rootEl = root.current!, spin = spinRef.current!;
+    if (navigator.webdriver || /[?&]still/.test(location.search)) rootEl.classList.add("still");
     const R = 339, MAXSTEP = 3.4, SPEED = 360 / ringSeconds;
     spin.innerHTML = "";
     const panels = P.map((p) => {
@@ -156,6 +160,7 @@ export function OrbitHero({
       panels.forEach((p) => { const b = Math.cos((p.phi + a) * Math.PI / 180) < 0.02; if (b !== p.back) { p.back = b; p.el.classList.toggle("bk", b); } });
     };
     place(0);
+    if (rootEl.classList.contains("still")) return;
     let raf = 0;
     const t0 = performance.now();
     const f = (now: number) => { place((now - t0) / 1000 * SPEED); raf = requestAnimationFrame(f); };
