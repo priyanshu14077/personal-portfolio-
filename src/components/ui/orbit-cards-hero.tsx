@@ -10,6 +10,8 @@ const IMG = {
   n: "/projects/proploy.jpg",
   h: "/projects/dunne.jpg",
 };
+// Project marks for the small circle stacks: initial + colour.
+const CLOUD_MARKS: [string, string][] = [["AWS", "#ff9900"], ["GCP", "#4285f4"], ["AI", "#d97757"]];
 
 // The design is a fixed 1440x981 stage; it is scaled to the section's width.
 const CSS = `
@@ -72,12 +74,18 @@ const CSS = `
 /* floating cards */
 .oh .card{position:absolute;border-radius:24px;background:#fdfdfc;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,0,0,.035),0 22px 40px -22px rgba(40,35,25,.28)}
 .oh .cardL{left:110px;top:264px;width:201px;height:197px;transform:rotate(-6deg)}
+.oh .cardR{left:1137px;top:366px;width:187px;height:185px;transform:rotate(8deg);border-radius:22px}
 .oh .cardL .wave{position:absolute;left:30px;top:31px;width:33px;height:33px;border-radius:50%;background:#f0efec;display:flex;align-items:center;justify-content:center;gap:2.4px}
 .oh .wave b{width:2px;border-radius:2px;background:#151515;animation:oh-eq 1.2s ease-in-out infinite}
 .oh .wave b:nth-child(1){height:5px;animation-delay:-.2s}.oh .wave b:nth-child(2){height:11px;animation-delay:-.5s}.oh .wave b:nth-child(3){height:16px;animation-delay:-.1s}.oh .wave b:nth-child(4){height:11px;animation-delay:-.7s}.oh .wave b:nth-child(5){height:5px;animation-delay:-.35s}
 .oh .card h4{position:absolute;font-size:17px;line-height:20px;font-weight:500;letter-spacing:-.025em;color:#151515}
 .oh .card p{position:absolute;font-size:13.5px;line-height:17px;color:#8c8b88;letter-spacing:-.01em}
 .oh .cardL h4{left:31px;top:83px;font-size:17.5px;line-height:20.5px}.oh .cardL p{left:31px;top:128px}
+.oh .cardR h4{left:27px;top:81px;font-size:17.5px;line-height:20.5px}.oh .cardR p{left:25px;top:129px}
+.oh .stack{position:absolute;left:30px;top:26px;display:flex}
+.oh .stack i{width:34px;height:34px;font-size:8.5px!important;margin-right:-3px!important;border-radius:50%;background:#ccc center/cover;box-shadow:0 0 0 2px #fdfdfc;margin-right:-8px;filter:grayscale(.25)}
+.oh .stack i,.oh .avs i{display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:600;color:#fff;letter-spacing:-.02em;filter:none}
+.oh .stack i.plus{background:#fff;display:grid;place-items:center;font-style:normal;font-size:17px;font-weight:300;color:#222;box-shadow:0 4px 12px -4px rgba(0,0,0,.18),0 0 0 2px #fdfdfc;filter:none}
 @keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
 @keyframes oh-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
 
@@ -219,6 +227,11 @@ export function OrbitHero({
           <span className="wave"><b /><b /><b /><b /><b /></span>
           <h4>Workflow in,<br />spec out.</h4>
           <p>I write down how your<br />team works, first.</p>
+        </div></div>
+        <div className="card cardR"><div className="float card" style={{ position: "absolute", inset: 0, boxShadow: "none", background: "transparent" }}>
+          <span className="stack">{CLOUD_MARKS.map(([t, c]) => <i key={t} style={{ background: c }}>{t}</i>)}</span>
+          <h4>Demo to<br />production.</h4>
+          <p>Claude agents, live<br />on AWS and GCP.</p>
         </div></div>
       </div>
     </section>
