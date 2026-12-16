@@ -20,15 +20,26 @@ const CSS = `
 .oh .menu a:hover{background:#f1efea}
 .oh .menu a:nth-child(1){width:82px}.oh .menu a:nth-child(2){width:107px}.oh .menu a:nth-child(3){width:120px}.oh .menu a:nth-child(4){width:67px}
 .oh .menu a.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 10px -4px rgba(0,0,0,.08)}
+.oh .app{left:1224px;top:26px;width:133px;height:38px;border-radius:19px;background:#151515;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:500;letter-spacing:-.01em}
+.oh .app svg,.oh .btn svg{width:12px;height:12px;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.oh .app:hover svg{transform:translate(2px,-2px)}
 `;
+
+const Arrow = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+);
 
 export interface OrbitHeroProps {
   brand?: string;
+  appCta?: string;
+  appHref?: string;
   className?: string;
 }
 
 export function OrbitHero({
   brand = "Priyanshu Kumar",
+  appCta = "Book a call",
+  appHref = "#",
   className,
 }: OrbitHeroProps) {
   const root = useRef<HTMLElement>(null);
@@ -47,6 +58,7 @@ export function OrbitHero({
       <div className="oh-stage">
         <a className="abs logo in-nav">{brand}<sup>°</sup></a>
         <nav className="abs menu in-nav"><a href="#work" className="on">Work</a><a href="#about">The engineer</a><a href="#journey">Field log</a><a href="#writing">Notes</a></nav>
+        <a className="abs app in-nav" href={appHref} target="_blank" rel="noreferrer">{appCta} <Arrow d="M3 9L9 3M4 3h5v5" /></a>
       </div>
     </section>
   );
