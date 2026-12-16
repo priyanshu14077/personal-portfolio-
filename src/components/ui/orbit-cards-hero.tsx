@@ -86,8 +86,13 @@ const CSS = `
 .oh .stack i{width:34px;height:34px;font-size:8.5px!important;margin-right:-3px!important;border-radius:50%;background:#ccc center/cover;box-shadow:0 0 0 2px #fdfdfc;margin-right:-8px;filter:grayscale(.25)}
 .oh .stack i,.oh .avs i{display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:600;color:#fff;letter-spacing:-.02em;filter:none}
 .oh .stack i.plus{background:#fff;display:grid;place-items:center;font-style:normal;font-size:17px;font-weight:300;color:#222;box-shadow:0 4px 12px -4px rgba(0,0,0,.18),0 0 0 2px #fdfdfc;filter:none}
+@keyframes oh-floatA{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-1.2deg}}
+@keyframes oh-floatB{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:1.4deg}}
 @keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
 @keyframes oh-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+.oh .cardL .float{animation:oh-floatA 6s ease-in-out 2.2s infinite}
+.oh .cardR .float{animation:oh-floatB 6.8s ease-in-out 2.6s infinite}
+.oh .float{position:absolute;inset:0;border-radius:inherit}
 
 /* screenshots and ?still: show the settled design */
 .oh.still *,.oh.still *::before{animation:none!important}
