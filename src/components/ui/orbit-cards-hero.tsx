@@ -32,6 +32,9 @@ const CSS = `
 .oh .btn{top:392px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15.5px;font-weight:500;letter-spacing:-.015em;cursor:pointer}
 .oh .go{left:541px;width:180px;background:#141414;color:#fff;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
 .oh .go:hover svg{transform:translateX(3px)}
+.oh .watch{left:736px;width:160px;background:#fdfcfa;box-shadow:inset 0 0 0 1px #ecebe7,0 6px 18px -12px rgba(0,0,0,.18)}
+.oh .watch i{width:21px;height:21px;border-radius:50%;background:#141414;display:grid;place-items:center}
+.oh .watch i svg{width:8px;height:8px;margin-left:1.5px}
 `;
 
 const Arrow = ({ d }: { d: string }) => (
@@ -45,7 +48,9 @@ export interface OrbitHeroProps {
   /** Use "\n" for the line break. */
   subtitle?: string;
   primaryCta?: string;
+  secondaryCta?: string;
   primaryHref?: string;
+  secondaryHref?: string;
   appCta?: string;
   appHref?: string;
   className?: string;
@@ -57,7 +62,9 @@ export function OrbitHero({
   titleLine2 = "to production.",
   subtitle = "Forward deployed engineer. I embed with the team that owns the problem\nand carry the AI into production on AWS and GCP.",
   primaryCta = "See the work",
+  secondaryCta = "Read the notes",
   primaryHref = "#work",
+  secondaryHref = "/blog",
   appCta = "Book a call",
   appHref = "#",
   className,
@@ -84,6 +91,7 @@ export function OrbitHero({
         <h1 className="abs h1"><span className="l1">{titleLine1}</span><span className="l2">{titleLine2}</span></h1>
         <p className="abs sub">{sub.map((l, i) => (<span key={i}>{i > 0 && <br />}{l}</span>))}</p>
         <a className="abs btn go" href={primaryHref}>{primaryCta} <Arrow d="M1.5 6h9M7 2.5L10.5 6 7 9.5" /></a>
+        <a className="abs btn watch" href={secondaryHref}><i><svg viewBox="0 0 12 12" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 0 }}><path d="M3 9L9 3M4.5 3H9v4.5" /></svg></i>{secondaryCta}</a>
       </div>
     </section>
   );
