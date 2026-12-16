@@ -68,7 +68,18 @@ const CSS = `
 .oh .lines path{fill:none;stroke:#cfcdc8;stroke-width:1.1}
 .oh .lines .pulse{stroke:#8f8d88;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:26 600;animation:oh-pulse 5.5s cubic-bezier(.45,0,.3,1) 2.6s infinite both}
 .oh .lines .pulse.r{animation-delay:4.4s}
+
+/* floating cards */
+.oh .card{position:absolute;border-radius:24px;background:#fdfdfc;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,0,0,.035),0 22px 40px -22px rgba(40,35,25,.28)}
+.oh .cardL{left:110px;top:264px;width:201px;height:197px;transform:rotate(-6deg)}
+.oh .cardL .wave{position:absolute;left:30px;top:31px;width:33px;height:33px;border-radius:50%;background:#f0efec;display:flex;align-items:center;justify-content:center;gap:2.4px}
+.oh .wave b{width:2px;border-radius:2px;background:#151515;animation:oh-eq 1.2s ease-in-out infinite}
+.oh .wave b:nth-child(1){height:5px;animation-delay:-.2s}.oh .wave b:nth-child(2){height:11px;animation-delay:-.5s}.oh .wave b:nth-child(3){height:16px;animation-delay:-.1s}.oh .wave b:nth-child(4){height:11px;animation-delay:-.7s}.oh .wave b:nth-child(5){height:5px;animation-delay:-.35s}
+.oh .card h4{position:absolute;font-size:17px;line-height:20px;font-weight:500;letter-spacing:-.025em;color:#151515}
+.oh .card p{position:absolute;font-size:13.5px;line-height:17px;color:#8c8b88;letter-spacing:-.01em}
+.oh .cardL h4{left:31px;top:83px;font-size:17.5px;line-height:20.5px}.oh .cardL p{left:31px;top:128px}
 @keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
+@keyframes oh-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
 
 /* screenshots and ?still: show the settled design */
 .oh.still *,.oh.still *::before{animation:none!important}
@@ -202,6 +213,12 @@ export function OrbitHero({
         <div className="abs scene"><div className="world">
           <img className="man" src={IMG.man} alt="" />
           <div className="ringwrap"><div className="orb"><div className="spin" ref={spinRef} /></div></div>
+        </div></div>
+
+        <div className="card cardL"><div className="float card" style={{ position: "absolute", inset: 0, boxShadow: "none", background: "transparent" }}>
+          <span className="wave"><b /><b /><b /><b /><b /></span>
+          <h4>Workflow in,<br />spec out.</h4>
+          <p>I write down how your<br />team works, first.</p>
         </div></div>
       </div>
     </section>
