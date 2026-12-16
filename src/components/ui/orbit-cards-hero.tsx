@@ -103,11 +103,24 @@ const CSS = `
 .oh .br-star{left:1271px;top:771px;width:22px;height:24px}
 .oh .br-line{left:1224px;top:814px;width:28px;height:2px;background:#d9d7d2;border-radius:1px}
 .oh .calm{left:1270px;top:810px;font-size:16.2px;line-height:18.5px;color:#8b8a87;letter-spacing:-.01em}
+
+/* motion */
+@keyframes oh-rise{from{opacity:0;translate:0 18px;filter:blur(12px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes oh-drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes oh-head{from{opacity:0;transform:translateY(70px) scale(.96);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
 @keyframes oh-floatA{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-1.2deg}}
 @keyframes oh-floatB{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:1.4deg}}
 @keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
 @keyframes oh-spin{to{transform:rotate(360deg)}}
 @keyframes oh-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+
+.oh .in-nav{animation:oh-drop .8s cubic-bezier(.2,.8,.2,1) .1s both}
+.oh .h1 .l1{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) .25s both}
+.oh .h1 .l2{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) .42s both}
+.oh .sub{animation:oh-rise .9s cubic-bezier(.2,.8,.2,1) .62s both}
+.oh .go{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .78s both}
+.oh .watch{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .86s both}
+.oh .man{animation:oh-head 1.5s cubic-bezier(.2,.8,.2,1) .45s both}
 .oh .cardL .float{animation:oh-floatA 6s ease-in-out 2.2s infinite}
 .oh .cardR .float{animation:oh-floatB 6.8s ease-in-out 2.6s infinite}
 .oh .float{position:absolute;inset:0;border-radius:inherit}
