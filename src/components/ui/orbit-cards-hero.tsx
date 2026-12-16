@@ -101,6 +101,8 @@ export interface OrbitHeroProps {
   secondaryHref?: string;
   appCta?: string;
   appHref?: string;
+  /** Seconds for one full turn of the card ring. */
+  ringSeconds?: number;
   className?: string;
 }
 
@@ -115,6 +117,7 @@ export function OrbitHero({
   secondaryHref = "/blog",
   appCta = "Book a call",
   appHref = "#",
+  ringSeconds = 46,
   className,
 }: OrbitHeroProps) {
   const root = useRef<HTMLElement>(null);
@@ -132,7 +135,7 @@ export function OrbitHero({
   // cylinder (R), so it bends. The ring is tilted (pitch/roll on .orb) and seen from below.
   useLayoutEffect(() => {
     const spin = spinRef.current!;
-    const R = 339, MAXSTEP = 3.4;
+    const R = 339, MAXSTEP = 3.4, SPEED = 360 / ringSeconds;
     spin.innerHTML = "";
     P.forEach((p) => {
       const phi = p[0], arc = p[1], y = p[2], H = p[3], n = Math.ceil(arc / MAXSTEP), d = arc / n, rad = Math.PI / 180,
@@ -145,7 +148,16 @@ export function OrbitHero({
       }
       el.innerHTML = html; spin.appendChild(el);
     });
-  }, []);
+    const place = (a: number) => {
+      spin.style.transform = "rotateY(" + a.toFixed(2) + "deg)";
+    };
+    place(0);
+    let raf = 0;
+    const t0 = performance.now();
+    const f = (now: number) => { place((now - t0) / 1000 * SPEED); raf = requestAnimationFrame(f); };
+    f(t0);
+    return () => cancelAnimationFrame(raf);
+  }, [ringSeconds]);
 
   const sub = subtitle.split("\n");
   return (
