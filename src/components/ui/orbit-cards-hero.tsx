@@ -165,7 +165,7 @@ const P: Panel[] = [[-18.1,33.5,-34.3,84.2,'card',['ic-g','Veridoc','535 of 536 
 function inner(p: Panel, W: string, H: number) {
   if (p[4] === 'card') { const x = p[5]; const hz = x[3] ? 'background:linear-gradient(90deg,rgba(251,251,250,.96) 38%,rgba(251,251,250,.3)),url(' + IMG.h + ') center/cover;' : '';
     return '<div class="pn glass" style="width:' + W + 'px;height:' + H + 'px;' + hz + '"><div class="ct"><i class="' + x[0] + '">' + CHAT + '</i><b style="top:' + (H / 2 - 21) + 'px">' + x[1] + '</b><small style="top:' + (H / 2 + 4) + 'px">' + x[2] + '</small></div></div>'; }
-  if (p[4] === 'tile') return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background-image:url(' + IMG[p[5]] + ');background-position:' + (p[5] === 'n' ? '70% 100%' : '50% 40%') + '"></div>';
+  if (p[4] === 'tile') return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background-image:url(' + IMG[p[5]] + ')"></div>';
   return '<div class="pn ' + p[4] + '" style="width:' + W + 'px;height:' + H + 'px"></div>';
 }
 
