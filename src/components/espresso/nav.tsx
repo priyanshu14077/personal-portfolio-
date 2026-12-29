@@ -1,15 +1,13 @@
-import { BookOpen, Home, Layers, Route, User, type LucideIcon } from "lucide-react"
-
 import { scrollToId } from "@/components/espresso/motion"
 
-type Stop = { id: string; label: string; icon: LucideIcon }
+type Stop = { id: string; label: string }
 
 const STOPS: Stop[] = [
-  { id: "top", label: "Home", icon: Home },
-  { id: "work", label: "Field record", icon: Layers },
-  { id: "about", label: "The engineer", icon: User },
-  { id: "journey", label: "Field log", icon: Route },
-  { id: "writing", label: "Field notes", icon: BookOpen },
+  { id: "top", label: "Home" },
+  { id: "work", label: "Field record" },
+  { id: "about", label: "The engineer" },
+  { id: "journey", label: "Field log" },
+  { id: "writing", label: "Field notes" },
 ]
 
 export function EspressoNav({ name }: { name: string }) {
