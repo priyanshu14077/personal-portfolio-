@@ -7,8 +7,8 @@ import { useLayoutEffect, useRef, type CSSProperties } from "react";
 const IMG = {
   man: "https://cdn.21st.dev/video-assets/user_301d0tM3ttjC11Mt7h14MfjnxiI/b67bebc2-a070-486b-9ef5-9a4a3fbb885c.webp",
   m: "/projects/veridoc.jpg",
-  n: "/projects/proploy.jpg",
-  h: "/projects/dunne.jpg",
+  n: "/projects/proploy/home.jpg",
+  h: "/projects/dunne-hero.jpg",
 };
 // Project marks for the small circle stacks: initial + colour.
 const CLOUD_MARKS: [string, string][] = [["AWS", "#ff9900"], ["GCP", "#4285f4"], ["AI", "#d97757"]];
