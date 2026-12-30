@@ -2,8 +2,9 @@ import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router"
 
 import { projects } from "@/data/projects"
-import { certificates, resume } from "@/data/resume"
+import { BOOKING_URL, certificates, resume } from "@/data/resume"
 import { aiAndBackend, cloudDataAndFrontend } from "@/data/stack"
+import { formatDate, posts } from "@/lib/blog"
 
 /** Everything in the story again, as an ordinary page: for a recruiter in a hurry, search, and screen readers. */
 export function Details() {
@@ -114,6 +115,52 @@ export function Details() {
           ))}
         </ul>
       </section>
+
+      <section id="writing" aria-labelledby="writing-title" className="story-band bg-[var(--soft)]">
+        <h2 id="writing-title" className="story-heading">
+          Writing
+        </h2>
+        <ul className="mt-10">
+          {posts.slice(0, 6).map((p) => (
+            <li key={p.slug} className="border-t-2 border-[var(--ink)]">
+              <Link to={`/blog/${p.slug}`} className="group grid gap-x-10 gap-y-1 py-6 md:grid-cols-[1.4fr_1fr]">
+                <span className="text-[24px] leading-tight font-semibold tracking-[-0.025em] text-balance underline-offset-4 group-hover:underline">{p.title}</span>
+                <span className="text-[16px]">
+                  {formatDate(p.date)} · {p.readingMinutes} min read
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link to="/blog" className="story-link mt-6">
+          All posts
+        </Link>
+      </section>
+
+      <footer id="contact" className="story-band bg-[var(--ink)] text-[var(--paper)]">
+        <h2 className="story-heading max-w-[18ch]">Start a project</h2>
+        <p className="mt-8 flex flex-wrap items-center gap-4">
+          <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="bg-[var(--accent-soft)] px-6 py-4 font-semibold text-[var(--ink)]">
+            Book a call
+          </a>
+          <a href={`mailto:${resume.email}`} className="story-link text-[18px]">
+            {resume.email}
+          </a>
+        </p>
+        <p className="mt-16 flex flex-wrap gap-x-7 gap-y-2">
+          {resume.links.slice(1).map((l) => (
+            <a key={l.label} href={l.url} target="_blank" rel="noreferrer" className="story-link">
+              {l.label}
+            </a>
+          ))}
+          <Link to="/blog" className="story-link">Blog</Link>
+          <Link to="/now" className="story-link">Now</Link>
+          <Link to="/uses" className="story-link">Uses</Link>
+        </p>
+        <p className="mt-6 text-[15px] text-[var(--paper)]/75">
+          {resume.name} · {resume.location}
+        </p>
+      </footer>
     </>
   )
 }
