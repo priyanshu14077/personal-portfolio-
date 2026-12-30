@@ -1,0 +1,82 @@
+import * as T from "three"
+
+import { projects } from "@/data/projects"
+import type { Clay } from "./clay"
+import { C, on, tone } from "./palette"
+
+type Topper = (k: Clay, g: T.Group) => void
+type Machine = { line: string; body: string; topper: Topper }
+
+const sheets = (k: Clay, g: T.Group, n: number, colors: string[]) => {
+  for (let i = 0; i < n; i++) k.box(g, 1.5, 0.16, 1.1, colors[i % colors.length], (i % 2) * 0.12 - 0.06, 0.1 + i * 0.17, 0, 0.05).rotation.y = (i % 3) * 0.12 - 0.12
+}
+
+/** What each project's machine says and wears on top, keyed by the title in data/projects.ts. */
+const MACHINES: Record<string, Machine> = {
+  Proploy: {
+    line: "AI agents · RAG · Search",
+    body: C.sun,
+    // A marketplace awning.
+    topper: (k, g) => {
+      for (let i = 0; i < 7; i++) k.box(g, 0.56, 0.22, 1.7, i % 2 ? C.paper : C.red, -1.68 + i * 0.56, 0.55, 0.35, 0.1).rotation.x = 0.35
+      for (const m of [-1, 1]) k.cyl(g, 0.08, 0.9, C.ink, m * 1.7, 0.25, 0.8)
+    },
+  },
+  Dunne: {
+    line: "E-commerce · CDN · Uptime",
+    body: C.pink,
+    // A ring with a stone.
+    topper: (k, g) => {
+      k.ring(g, 0.62, 0.15, C.sun, 0, 0.62, 0)
+      const gem = k.add(g, new T.OctahedronGeometry(0.42), k.clay(C.sky, true), 0, 1.55, 0)
+      gem.scale.y = 0.8
+    },
+  },
+  "Emtech Solutions": {
+    line: "Web design · Lead capture",
+    body: C.teal,
+    // Pipework and a valve, for an MEPF engineering firm.
+    topper: (k, g) => {
+      k.tube(g, [[-1.5, -0.2], [-1.5, 0.8], [-0.6, 1.05], [0.6, 1.05], [1.5, 0.8], [1.5, -0.2]], 0.2, C.sun)
+      k.cyl(g, 0.09, 0.5, C.ink, 0, 1.35)
+      k.ring(g, 0.36, 0.09, C.red, 0, 1.62).rotation.x = 1.1
+    },
+  },
+}
+
+const fallback: Machine = { line: "", body: C.sun, topper: (k, g) => void k.cyl(g, 0.36, 1.4, C.ink, 0, 0.6) }
+const machineFor = (i: number) => MACHINES[projects[i].title] ?? fallback
+
+export const machineColor = (i: number) => machineFor(i).body
+
+/** Builds project `i`'s machine at (x, y): its real screenshot, its name, and a topper about what it does. */
+export function buildMachine(k: Clay, parent: T.Object3D, i: number, x: number, y: number, onImage: () => void) {
+  const p = projects[i]
+  const m = machineFor(i)
+  const text = on(m.body)
+  const g = k.group(parent, x, y, 1.05)
+  k.box(g, 5.4, 4.9, 1.7, m.body, 0, 0.2, 0, 0.42)
+  for (const s of [-1, 1]) k.box(g, 0.75, 1.6, 1.7, k.clay(m.body), s * 2.2, -2.1, 0, 0.28)
+  k.box(g, 4.7, 2.85, 0.25, C.ink, 0, 0.85, 0.85, 0.2)
+  const map = new T.TextureLoader().load(p.screen ?? p.media, (t) => {
+    // Crop to the screen like object-cover, anchored to the top of the page.
+    const [want, have] = [4.3 / 2.45, t.image.width / t.image.height]
+    if (have > want) t.repeat.set(want / have, 1)
+    else t.repeat.set(1, have / want)
+    t.offset.set((1 - t.repeat.x) / 2, 1 - t.repeat.y)
+    onImage()
+  })
+  map.colorSpace = T.SRGBColorSpace
+  map.anisotropy = 8
+  k.print(g, 4.3, 2.45, map, 0, 0.85, 0.985)
+  k.text(g, p.title.replace(" voice agent", "").replace(" Solutions", ""), 0.42, text, -2.25, -1.05, 0.86, { left: true, fit: 3.9 })
+  const line = k.texture(900, 110, (q) => {
+    q.fillStyle = text
+    q.font = '600 58px "Instrument Sans", sans-serif'
+    q.fillText(m.line, 0, 76, 890)
+  })
+  k.print(g, 4.6, 0.56, line, 0.05, -1.72, 0.9)
+  k.disc(g, 0.2, 0.2, m.body === C.sun || m.body === C.blue ? C.red : C.blue, 2.2, -1.05, 0.9)
+  m.topper(k, k.group(g, 0, 2.62))
+  return k.gear(g, 0.66, C.paper, -2.85, 1.7, 0.1)
+}
