@@ -1,6 +1,6 @@
 import * as T from "three"
 
-import { resume } from "@/data/resume"
+import { certificates, resume, resumeProjects } from "@/data/resume"
 import { createClay, disposeTree, type Clay } from "./clay"
 import { BG, C, tone } from "./palette"
 import { loadPerson } from "./person"
@@ -9,6 +9,80 @@ import { between, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, LOOP, mix, PERSON, ste
 const SANS = '"Instrument Sans", sans-serif'
 const HAND = '"Patrick Hand", cursive'
 const FOV = 28
+
+function wrap(g: CanvasRenderingContext2D, s: string, x: number, y: number, width: number, lead: number) {
+  let line = ""
+  for (const word of s.split(" ")) {
+    if (line && g.measureText(`${line} ${word}`).width > width) {
+      g.fillText(line, x, y)
+      y += lead
+      line = word
+    } else line = line ? `${line} ${word}` : word
+  }
+  g.fillText(line, x, y)
+  return y + lead
+}
+
+/** The résumé on the desk: name in clay letters, the rest printed from data/resume.ts. */
+function buildResume(k: Clay, parent: T.Object3D) {
+  const g = k.group(parent)
+  k.box(g, 1.3, 1.7, 0.09, k.clay(C.paper, true), 0, 0, 0, 0.045)
+  k.text(g, resume.name, 0.1, C.ink, -0.56, 0.72, 0.04, { depth: 0.02, left: true, fit: 1.12 })
+  // Drawn at twice the layout size on big screens, where the camera comes in close.
+  const sharp = innerWidth > 700 ? 2 : 1.4
+  const map = k.texture(1300 * sharp, 1700 * sharp, (q) => {
+    q.scale(sharp, sharp)
+    const x = 90
+    const font = (weight: number, size: number, color: string) => {
+      q.font = `${weight} ${size}px ${SANS}`
+      q.fillStyle = color
+    }
+    const heading = (s: string, y: number) => {
+      font(600, 32, C.red)
+      q.fillText(s, x, y)
+      q.fillRect(x, y + 14, 1120, 3)
+      return y + 62
+    }
+    font(600, 40, C.ink)
+    q.fillText("AI Engineer", x, 270)
+    font(500, 28, tone(C.ink, 0.28))
+    q.fillText(`${resume.location} · ${resume.email}`, x, 314)
+    q.fillText("linkedin.com/in/priyanshu-kumar-singh14 · github.com/priyanshu14077", x, 352)
+
+    let y = heading("Experience", 424)
+    for (const r of [...resume.route].reverse()) {
+      font(600, 34, C.ink)
+      q.fillText(r.org, x, y)
+      const after = x + q.measureText(r.org).width + 16
+      font(500, 26, tone(C.ink, 0.28))
+      q.fillText(r.title, after, y)
+      q.textAlign = "right"
+      q.fillText(r.year, 1210, y)
+      q.textAlign = "left"
+      font(400, 26, C.ink)
+      y = wrap(q, r.text, x, y + 38, 1120, 33) + 22
+    }
+    y = heading("Projects", y + 16)
+    for (const [name, what] of resumeProjects) {
+      font(600, 28, C.ink)
+      q.fillText(name, x, y)
+      font(400, 26, C.ink)
+      q.fillText(what, x + 190, y)
+      y += 40
+    }
+    y = heading("Skills", y + 18)
+    font(500, 26, C.ink)
+    y = wrap(q, resume.about.skills.join("  ·  "), x, y, 1120, 36)
+    y = heading("Education", y + 18)
+    font(500, 26, C.ink)
+    q.fillText(resume.about.facts.find((f) => f.label === "Education")?.value ?? "", x, y)
+    y = heading("Certifications", y + 54)
+    font(500, 26, C.ink)
+    wrap(q, certificates.map((c) => c.name).join("  ·  "), x, y, 1120, 36)
+  })
+  k.print(g, 1.3, 1.7, map, 0, 0, 0.0475)
+  return g
+}
 
 function buildPaper(k: Clay, parent: T.Object3D, color: string, title: string) {
   const g = k.group(parent)
@@ -163,6 +237,57 @@ export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => vo
   const file = buildPaper(k, person.hold, tone(C.sun, 0.35), "Task")
   file.scale.setScalar(0.24)
 
+  // 3. Scope: a desk seen from above.
+  const marks: T.Mesh<T.TubeGeometry>[] = []
+  const desk = k.group(world, 20, -17)
+  let pencil: T.Group
+  {
+    const g = desk
+    k.box(g, 15.2, 14, 0.4, tone(BG.sun, 0.35), 0, 0, -0.55, 0.3)
+    k.box(g, 6.3, 7.9, 0.3, C.wood, 0, -0.1, -0.1, 0.3)
+    k.box(g, 2.5, 0.7, 0.5, k.clay(tone(C.violet, 0.25)), 0, 3.65, 0.2, 0.2)
+    k.disc(g, 0.2, 0.3, C.ink, 0, 3.7, 0.5)
+    const notes: [number, number, number, string[], string][] = [
+      [-5.8, 1.3, 0.12, ["4 teams", "since 2025"], C.pink],
+      [-5.7, -2, -0.08, ["New Delhi,", "India"], "#ffffff"],
+    ]
+    for (const [x, y, r, lines, c] of notes) {
+      const n = k.group(g, x, y, -0.1)
+      n.rotation.z = r
+      k.box(n, 2.7, 2.3, 0.22, c, 0, 0, 0, 0.09)
+      const map = k.texture(512, 436, (q) => {
+        q.fillStyle = C.ink
+        q.font = `92px ${HAND}`
+        q.textAlign = "center"
+        lines.forEach((l, i) => q.fillText(l, 256, 200 + i * 100))
+      })
+      k.print(n, 2.7, 2.3, map, 0, 0, 0.115)
+    }
+    k.disc(g, 1.35, 1.1, C.blue, 5.4, -2.6, 0.2)
+    k.disc(g, 1.08, 0.1, "#4a2413", 5.4, -2.6, 0.75)
+    k.ring(g, 1.2, 0.17, C.blue, 5.4, -2.6, 0.76)
+    k.ring(g, 0.5, 0.17, C.blue, 6.7, -2.2, 0.3)
+    k.box(g, 2.6, 0.3, 1.9, C.wood, 5.75, -0.85, 0.6, 0.1)
+    const sheet = buildResume(k, g)
+    sheet.position.set(0, -0.2, 0.42)
+    sheet.scale.setScalar(4)
+    // A print pixel (px, py) on it lands at (px * 0.004 - 2.6, 3.2 - py * 0.004) here.
+    const lines: [number, number][][] = [
+      [[-2.34, 1.24], [-2.3, 1.42], [-1.7, 1.47], [-1.02, 1.36], [-1.0, 1.2], [-1.6, 1.13], [-2.2, 1.14], [-2.38, 1.28]],
+      [[-2.24, 0.71], [-1.98, 0.73], [-1.72, 0.7]],
+      [[-2.48, 0.28], [-2.4, 0.18], [-2.27, 0.42]],
+    ]
+    for (const l of lines) marks.push(k.tube(g, l, 0.022, C.red, 0.64) as T.Mesh<T.TubeGeometry>)
+    pencil = k.group(g)
+    const s = k.group(pencil)
+    s.rotation.set(0.45, 0, -1.15)
+    s.scale.setScalar(0.62)
+    k.cyl(s, 0.2, 3.4, C.blue, 0, 2.5)
+    k.cyl(s, 0.02, 0.8, "#f3cfa0", 0, 0.4, 0, 0.2)
+    k.cyl(s, 0.21, 0.3, C.sky, 0, 4.3)
+    k.ball(s, 0.21, C.pink, 0, 4.5)
+  }
+
   world.add(person.g)
 
   // Light follows the camera so one shadow map covers the whole journey.
@@ -181,7 +306,7 @@ export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => vo
   scene.add(wall)
 
   const camera = new T.PerspectiveCamera(FOV, 1, 0.5, 160)
-  const [bg, target] = [new T.Color(), new T.Color()]
+  const [bg, target, point] = [new T.Color(), new T.Color(), new T.Vector3()]
 
   const pose = (t: number, W: number, H: number) => {
     const aspect = W / H
@@ -259,6 +384,16 @@ export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => vo
     loop.geometry.setDrawRange(0, Math.floor(back * 80) * 72)
     arrow.visible = back === 1
 
+    desk.visible = t > 5.9 && t < 11
+    if (desk.visible) {
+      pencil.position.set(3.4, -1.4, 0.7)
+      marks.forEach((m, i) => {
+        const v = clamp((t - 7.1 - i * 0.65) / 0.5)
+        m.visible = v > 0 && t < 9.8
+        m.geometry.setDrawRange(0, Math.floor(v * 80) * 72)
+        if (v > 0 && t < 9.8) pencil.position.copy(m.geometry.parameters.path.getPointAt(v, point))
+      })
+    }
   }
 
   let [width, height, ratio, dirty] = [0, 0, Math.min(devicePixelRatio, 1.75), true]
