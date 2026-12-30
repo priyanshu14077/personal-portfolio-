@@ -152,3 +152,11 @@ export const resume = {
   routeTitle: "Experience",
   contactTitle: "Bring me your hardest workflow",
 } satisfies TornPostcardPortfolioProps
+
+/** The projects printed on the clay résumé, from the December 2026 PDFs. */
+export const resumeProjects = [
+  ["Veridoc", "Checks customs documents; 535 of 536 fields read correctly"],
+  ["Orqen", "Online judge for AI agents, with live results over SSE"],
+  ["Recongrid", "Matches bank payments to invoices, in Rust"],
+  ["dfab", "Routes each request to the cheapest suitable AI model"],
+]
