@@ -23,7 +23,7 @@ export const now: NowItem[] = [
   },
   {
     label: "Working",
-    text: "Building agents on the Anthropic SDK at Proploy, one of three engineers. Open to forward deployed roles.",
+    text: "AI engineer at Fruition Services, building voice agents and document tools for clients.",
     link: { label: "The Proploy case study", href: "/work/proploy" },
   },
   {
