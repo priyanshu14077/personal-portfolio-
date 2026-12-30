@@ -1,10 +1,12 @@
 import * as T from "three"
 
+import { projects } from "@/data/projects"
 import { certificates, resume, resumeProjects } from "@/data/resume"
 import { createClay, disposeTree, type Clay } from "./clay"
+import { buildMachine } from "./machines"
 import { BG, C, tone } from "./palette"
 import { loadPerson } from "./person"
-import { between, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, LOOP, mix, PERSON, stepAt, STEPS, stopAt, WORKFLOW, type CameraKey } from "./timeline"
+import { between, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, LINE_END, LOOP, mix, PERSON, stationX, stepAt, STEPS, stopAt, WORKFLOW, type CameraKey } from "./timeline"
 
 const SANS = '"Instrument Sans", sans-serif'
 const HAND = '"Patrick Hand", cursive'
@@ -108,7 +110,7 @@ export type StoryWorld = {
 }
 
 /** Builds the whole clay set. `onChange` fires when a screenshot arrives and the scene needs redrawing. */
-export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => void): Promise<StoryWorld> {
+export async function createWorld(canvas: HTMLCanvasElement, onChange: () => void): Promise<StoryWorld> {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true })
   const [person] = await Promise.all([loadPerson(), document.fonts.load(`600 40px ${SANS}`), document.fonts.load(`40px ${HAND}`)])
   renderer.shadowMap.enabled = true
@@ -288,6 +290,24 @@ export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => vo
     k.ball(s, 0.21, C.pink, 0, 4.5)
   }
 
+  // 4. Build: one machine per project along the belt.
+  const line = k.group(world)
+  const gears: T.Group[] = []
+  const start = stationX(0) - 6
+  const length = LINE_END + 5 - start
+  k.box(line, length, 0.6, 4.2, k.clay(C.ink), start + length / 2, -20.25, 0.9, 0.28)
+  const count = Math.floor(length / 0.95)
+  const roller = new T.CylinderGeometry(0.22, 0.22, 0.12, 24).rotateX(Math.PI / 2)
+  const notch = new T.BoxGeometry(0.07, 0.24, 0.04).translate(0, 0, 0.07)
+  const rollers = [new T.InstancedMesh(roller, k.clay(tone(C.sky, -0.1), true), count), new T.InstancedMesh(notch, k.clay(C.ink, true), count)]
+  for (const r of rollers) {
+    r.frustumCulled = false
+    line.add(r)
+  }
+  for (let x = start + 2; x < start + length; x += 4) k.box(line, 0.5, 4, 0.5, tone(BG.blue, -0.25), x, -22.45, 0, 0.18)
+  projects.forEach((_, i) => gears.push(buildMachine(k, line, i, stationX(i), -17.3, onChange)))
+  const spin = new T.Matrix4()
+
   world.add(person.g)
 
   // Light follows the camera so one shadow map covers the whole journey.
@@ -384,6 +404,7 @@ export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => vo
     loop.geometry.setDrawRange(0, Math.floor(back * 80) * 72)
     arrow.visible = back === 1
 
+    line.visible = t > 9.7
     desk.visible = t > 5.9 && t < 11
     if (desk.visible) {
       pencil.position.set(3.4, -1.4, 0.7)
@@ -393,6 +414,14 @@ export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => vo
         m.geometry.setDrawRange(0, Math.floor(v * 80) * 72)
         if (v > 0 && t < 9.8) pencil.position.copy(m.geometry.parameters.path.getPointAt(v, point))
       })
+    }
+    if (line.visible) {
+      gears.forEach((g, i) => (g.rotation.z = t * 4 * (i % 2 ? -1 : 1)))
+      for (let i = 0; i < count; i++) {
+        spin.makeRotationZ(-t * 9).setPosition(start + 0.5 + i * 0.95, -20.25, 3.02)
+        for (const r of rollers) r.setMatrixAt(i, spin)
+      }
+      for (const r of rollers) r.instanceMatrix.needsUpdate = true
     }
   }
 
