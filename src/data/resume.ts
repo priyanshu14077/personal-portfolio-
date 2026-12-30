@@ -160,3 +160,11 @@ export const resumeProjects = [
   ["Recongrid", "Matches bank payments to invoices, in Rust"],
   ["dfab", "Routes each request to the cheapest suitable AI model"],
 ]
+
+export const certificates = [
+  { name: "Databricks Accredited AI Agent Fundamentals", from: "Databricks Academy", date: "October 2026", image: "/certs/databricks-ai-agents.jpg" },
+  { name: "Databricks Fundamentals Accreditation", from: "Databricks Academy", date: "October 2026", image: "/certs/databricks-fundamentals.jpg" },
+  { name: "Claude Platform 101", from: "Claude Academy", date: "October 2026", image: "/certs/claude-platform-101.jpg", verify: "https://academy.claude.com/verify/9bc71cfba234882ae5c9577c62066d37" },
+  { name: "Introduction to Model Context Protocol", from: "Claude Academy", date: "October 2026", image: "/certs/model-context-protocol.jpg", verify: "https://academy.claude.com/verify/5fb35956d217ec7c8f3faf50788b7ad5" },
+  { name: "Claude Code 101", from: "Claude Academy", date: "October 2026", image: "/certs/claude-code-101.jpg", verify: "https://academy.claude.com/verify/5798e5ac9c2fc12330d58ee7b4cc02fd" },
+]
