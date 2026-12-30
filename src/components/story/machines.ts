@@ -42,6 +42,41 @@ const MACHINES: Record<string, Machine> = {
       k.ring(g, 0.36, 0.09, C.red, 0, 1.62).rotation.x = 1.1
     },
   },
+  Veridoc: {
+    line: "Document AI · Validation",
+    body: C.blue,
+    // Three shipping documents and a stamp.
+    topper: (k, g) => {
+      const s = k.group(g, -0.6)
+      sheets(k, s, 3, [C.paper, C.sky, C.sun])
+      k.box(g, 0.8, 0.3, 0.8, C.ink, 1.1, 0.15, 0, 0.08)
+      k.cyl(g, 0.16, 0.6, C.sun, 1.1, 0.55)
+      k.ball(g, 0.27, C.sun, 1.1, 0.95)
+    },
+  },
+  Tether: {
+    line: "Lead research · Outreach",
+    body: C.violet,
+    // An envelope.
+    topper: (k, g) => {
+      const e = k.group(g, 0, 0.75)
+      e.rotation.z = -0.08
+      k.box(e, 2, 1.3, 0.3, C.paper, 0, 0, 0, 0.1)
+      k.tube(e, [[-0.92, 0.55], [-0.4, 0.1], [0, -0.12], [0.4, 0.1], [0.92, 0.55]], 0.06, C.red, 0.17)
+    },
+  },
+  Orqen: {
+    line: "Agent evals · Streaming",
+    body: C.orange,
+    // A judge's gavel.
+    topper: (k, g) => {
+      k.cyl(g, 0.7, 0.24, C.wood, -0.7, 0.12)
+      const h = k.group(g, 0.1, 0.95)
+      h.rotation.z = 0.5
+      k.box(h, 2.1, 0.22, 0.22, C.wood, 0.6, 0, 0, 0.1)
+      k.cyl(h, 0.36, 1.1, C.ink, -0.6, 0)
+    },
+  },
 }
 
 const fallback: Machine = { line: "", body: C.sun, topper: (k, g) => void k.cyl(g, 0.36, 1.4, C.ink, 0, 0.6) }
