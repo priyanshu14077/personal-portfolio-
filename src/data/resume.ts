@@ -14,14 +14,13 @@ export const resume = {
   about: {
     title: "About me",
     subtitle: "A forward deployed engineer who owns the outcome, not just the ticket",
-    text: "I work where the problem lives. For 1.5+ years I've embedded with product teams and their users, scoped what actually needed building, and shipped it to production on AWS and GCP. At Proploy that meant cutting catalog ingestion from 3 days to about 20 seconds per product and Cloud Run spend by 90%; at Dunne, as the only engineer, a platform that tracked 1,000+ shoppers at 99.99% uptime. When scope, tooling or priorities shift mid-engagement, delivery doesn't slip.",
+    text: "I turn messy client problems into working software. At Fruition Services I build voice agents and document tools that cite their sources and wait for a person to approve. At Proploy I led a three-engineer team and built the search and live streaming behind a 13-tool AI agent. 1.5 years in Python and TypeScript.",
     facts: [
       { label: "Based in", value: "New Delhi, India" },
-      { label: "Role", value: "Forward deployed engineer" },
-      { label: "Track record", value: "3 client deployments · sole engineer at Dunne" },
-      { label: "Education", value: "B.Tech, Automation & Robotics · GGSIPU, 2026" },
+      { label: "Now", value: "AI Engineer, Fruition Services" },
+      { label: "Education", value: "B.Tech, Automation & Robotics · GGSIPU, 2026 · GPA 8.0/10" },
     ],
-    skills: ["Anthropic SDK", "RAG & agents", "FastAPI", "Next.js", "PostgreSQL", "Redis", "GCP + AWS", "Rapid prototyping"],
+    skills: ["Python", "TypeScript", "SQL", "Rust", "LLM agents", "RAG", "Evals", "Voice agents", "FastAPI", "Next.js", "PostgreSQL", "AWS", "GCP Cloud Run", "Docker", "GitHub Actions"],
   },
   projects: [
     {
@@ -116,23 +115,30 @@ export const resume = {
     {
       org: "Emtech Solutions",
       year: "Apr – Jun 2025",
-      title: "Full-stack engineer",
+      title: "Software engineering intern",
       place: "MEPF engineering",
-      text: "Owned the firm's corporate website end to end, from UI/UX design to production: 72+ projects across 12 sectors and a proposal-request form for inbound leads.",
+      text: "Turned an engineering firm's requirements into a scoped build, then designed, built and deployed its website.",
     },
     {
       org: "Dunne",
-      year: "Jun 2025 – Jan 2026",
-      title: "Full-stack engineer, sole engineer",
-      place: "Jewelry customization",
-      text: "The only engineer on a team of six. Tracked 1,000+ shoppers at 99.99% uptime and cut image TTFB 85% with a Next.js, Nginx and CloudFront pipeline.",
+      year: "Jun – Oct 2025",
+      title: "Software engineer",
+      place: "Jewellery customisation",
+      text: "The only engineer in a six-person team. Ran the store on AWS at 99.9% uptime and kept product and order data in sync with Shopify.",
     },
     {
       org: "Proploy",
-      year: "Oct 2025 – now",
-      title: "Full-stack engineer",
-      place: "AI procurement",
-      text: "One of three engineers, building agents on the Anthropic SDK. Catalog ingestion went from 3 days to about 20 seconds per product; Cloud Run spend fell 90%.",
+      year: "Oct 2025 – Sep 2026",
+      title: "Full-stack engineer & team lead",
+      place: "AI software marketplace",
+      text: "Led three engineers and merged about 140 pull requests. Built the search and live streaming behind a 13-tool AI agent that compares software in about 11 seconds.",
+    },
+    {
+      org: "Fruition Services",
+      year: "Sep 2026 – now",
+      title: "AI engineer",
+      place: "AI delivery for clients",
+      text: "Built a voice agent that makes phone calls and replies in about 1.1 seconds. Prototyped a quoting tool that reads building PDFs for an estimator to approve.",
     },
   ],
   email: "kumarpriyanshu20012@gmail.com",
@@ -146,3 +152,19 @@ export const resume = {
   routeTitle: "Experience",
   contactTitle: "Bring me your hardest workflow",
 } satisfies TornPostcardPortfolioProps
+
+/** The projects printed on the clay résumé, from the December 2026 PDFs. */
+export const resumeProjects = [
+  ["Veridoc", "Checks customs documents; 535 of 536 fields read correctly"],
+  ["Orqen", "Online judge for AI agents, with live results over SSE"],
+  ["Recongrid", "Matches bank payments to invoices, in Rust"],
+  ["dfab", "Routes each request to the cheapest suitable AI model"],
+]
+
+export const certificates = [
+  { name: "Databricks Accredited AI Agent Fundamentals", from: "Databricks Academy", date: "October 2026", image: "/certs/databricks-ai-agents.jpg" },
+  { name: "Databricks Fundamentals Accreditation", from: "Databricks Academy", date: "October 2026", image: "/certs/databricks-fundamentals.jpg" },
+  { name: "Claude Platform 101", from: "Claude Academy", date: "October 2026", image: "/certs/claude-platform-101.jpg", verify: "https://academy.claude.com/verify/9bc71cfba234882ae5c9577c62066d37" },
+  { name: "Introduction to Model Context Protocol", from: "Claude Academy", date: "October 2026", image: "/certs/model-context-protocol.jpg", verify: "https://academy.claude.com/verify/5fb35956d217ec7c8f3faf50788b7ad5" },
+  { name: "Claude Code 101", from: "Claude Academy", date: "October 2026", image: "/certs/claude-code-101.jpg", verify: "https://academy.claude.com/verify/5798e5ac9c2fc12330d58ee7b4cc02fd" },
+]
