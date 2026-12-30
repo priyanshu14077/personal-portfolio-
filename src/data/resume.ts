@@ -14,14 +14,13 @@ export const resume = {
   about: {
     title: "About me",
     subtitle: "A forward deployed engineer who owns the outcome, not just the ticket",
-    text: "I work where the problem lives. For 1.5+ years I've embedded with product teams and their users, scoped what actually needed building, and shipped it to production on AWS and GCP. At Proploy that meant cutting catalog ingestion from 3 days to about 20 seconds per product and Cloud Run spend by 90%; at Dunne, as the only engineer, a platform that tracked 1,000+ shoppers at 99.99% uptime. When scope, tooling or priorities shift mid-engagement, delivery doesn't slip.",
+    text: "I turn messy client problems into working software. At Fruition Services I build voice agents and document tools that cite their sources and wait for a person to approve. At Proploy I led a three-engineer team and built the search and live streaming behind a 13-tool AI agent. 1.5 years in Python and TypeScript.",
     facts: [
       { label: "Based in", value: "New Delhi, India" },
-      { label: "Role", value: "Forward deployed engineer" },
-      { label: "Track record", value: "3 client deployments · sole engineer at Dunne" },
-      { label: "Education", value: "B.Tech, Automation & Robotics · GGSIPU, 2026" },
+      { label: "Now", value: "AI Engineer, Fruition Services" },
+      { label: "Education", value: "B.Tech, Automation & Robotics · GGSIPU, 2026 · GPA 8.0/10" },
     ],
-    skills: ["Anthropic SDK", "RAG & agents", "FastAPI", "Next.js", "PostgreSQL", "Redis", "GCP + AWS", "Rapid prototyping"],
+    skills: ["Python", "TypeScript", "SQL", "Rust", "LLM agents", "RAG", "Evals", "Voice agents", "FastAPI", "Next.js", "PostgreSQL", "AWS", "GCP Cloud Run", "Docker", "GitHub Actions"],
   },
   projects: [
     {
