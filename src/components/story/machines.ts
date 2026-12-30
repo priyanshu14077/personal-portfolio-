@@ -77,6 +77,34 @@ const MACHINES: Record<string, Machine> = {
       k.cyl(h, 0.36, 1.1, C.ink, -0.6, 0)
     },
   },
+  Bidwright: {
+    line: "RFP extraction · Citations",
+    body: tone(C.sun, 0.2),
+    topper: (k, g) => sheets(k, g, 6, [C.paper, C.pink, C.sky, C.sun]),
+  },
+  "Riverline voice agent": {
+    line: "Voice AI · Hindi + English",
+    body: tone(C.pink, -0.08),
+    // A microphone.
+    topper: (k, g) => {
+      k.cyl(g, 0.5, 0.2, C.ink, 0, 0.1)
+      k.cyl(g, 0.1, 0.8, C.ink, 0, 0.5)
+      k.add(g, new T.CapsuleGeometry(0.42, 0.55, 8, 24), C.sky, 0, 1.3)
+      k.ring(g, 0.43, 0.07, C.ink, 0, 1.15).rotation.x = Math.PI / 2
+    },
+  },
+  Flowforge: {
+    line: "Workflow engine · LLM nodes",
+    body: C.teal,
+    // Nodes and edges.
+    topper: (k, g) => {
+      k.tube(g, [[-1.4, 0.4], [-0.7, 0.5], [0, 1.2]], 0.07, C.ink)
+      k.tube(g, [[0, 1.2], [0.6, 0.7], [1.4, 0.5]], 0.07, C.ink)
+      k.ball(g, 0.36, C.sun, -1.4, 0.35)
+      k.box(g, 0.75, 0.75, 0.6, C.red, 0, 1.2, 0, 0.18)
+      k.ball(g, 0.36, C.pink, 1.4, 0.4)
+    },
+  },
 }
 
 const fallback: Machine = { line: "", body: C.sun, topper: (k, g) => void k.cyl(g, 0.36, 1.4, C.ink, 0, 0.6) }
