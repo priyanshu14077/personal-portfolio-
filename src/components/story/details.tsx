@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router"
 
 import { projects } from "@/data/projects"
-import { resume } from "@/data/resume"
+import { certificates, resume } from "@/data/resume"
 import { aiAndBackend, cloudDataAndFrontend } from "@/data/stack"
 
 /** Everything in the story again, as an ordinary page: for a recruiter in a hurry, search, and screen readers. */
@@ -87,6 +87,29 @@ export function Details() {
                 </svg>
               )}
               {t.name}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="certifications" aria-labelledby="certs-title" className="story-band bg-[var(--light)]">
+        <h2 id="certs-title" className="story-heading">
+          Certifications
+        </h2>
+        <ul className="mt-12 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">
+          {certificates.map((c) => (
+            <li key={c.name} className={c.verify ? "lg:col-span-2" : "self-end lg:col-span-3"}>
+              <img src={c.image} alt={`${c.name} certificate, issued to ${resume.name}`} width={1000} height={c.verify ? 681 : 707} loading="lazy" className="w-full" />
+              <h3 className="mt-4 text-[21px] leading-tight font-semibold tracking-[-0.025em] text-balance">{c.name}</h3>
+              <p className="mt-1 text-[16px]">
+                {c.from}, {c.date}
+              </p>
+              {c.verify && (
+                <a href={c.verify} target="_blank" rel="noreferrer" aria-label={`Verify ${c.name}`} className="story-link mt-1">
+                  Verify
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              )}
             </li>
           ))}
         </ul>
