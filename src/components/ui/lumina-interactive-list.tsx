@@ -34,6 +34,8 @@ export interface LuminaSlide {
   description: string
   /** Image URL. Any src an <img> takes. */
   media: string
+  /** The bare screenshot, 960px wide, for the clay story and the project grid. */
+  screen?: string
   /** Short line above the title, e.g. role and year. */
   meta?: string
   tags?: string[]
