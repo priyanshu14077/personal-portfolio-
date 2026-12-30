@@ -6,9 +6,9 @@ import type { LuminaSlide } from "@/components/ui/lumina-interactive-list"
 export const projects: LuminaSlide[] = [
   {
     title: "Proploy",
-    meta: "Full-stack engineer, 2025 to now",
+    meta: "Full-stack engineer & team lead, 2025 to 2026",
     description:
-      "An AI software and expert marketplace. One of three engineers on a team of five, I built its agents on the native Anthropic SDK and a pipeline that cut catalog ingestion from three days to about twenty seconds per product.",
+      "An AI-powered B2B software marketplace. I led a three-engineer team and built the search and live streaming behind a 13-tool agent that compares software by team size, budget and region in about 11 seconds.",
     media: "/projects/proploy/home.jpg",
     video: "/videos/proploy-launch.mp4",
     tags: ["Anthropic SDK", "FastAPI", "Next.js", "Cloud Run"],
@@ -17,16 +17,16 @@ export const projects: LuminaSlide[] = [
   },
   {
     title: "Dunne",
-    meta: "Full-stack engineer, sole engineer, 2025",
+    meta: "Software engineer, 2025",
     description:
-      "A jewellery customisation store. As the only engineer, I built a platform that has tracked 1,000+ shoppers at 99.99% uptime, with images loading 85% faster through CloudFront.",
+      "A jewellery customisation store. I was the only engineer in a six-person team: I ran the platform on AWS at 99.9% uptime and kept products and orders in sync with Shopify.",
     media: "/projects/dunne.jpg",
     tags: ["Next.js", "Nginx", "AWS CloudFront"],
     link: { label: "Visit dunne.co.in", href: "https://dunne.co.in" },
   },
   {
     title: "Emtech Solutions",
-    meta: "Full-stack engineer, 2025",
+    meta: "Software engineering intern, 2025",
     description:
       "The corporate site for an MEPF engineering firm, which I owned from design to deployment: 72+ projects across 12 sectors and a proposal form that brings in leads.",
     media: "/projects/emtech.jpg",
