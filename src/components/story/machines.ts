@@ -105,6 +105,38 @@ const MACHINES: Record<string, Machine> = {
       k.ball(g, 0.36, C.pink, 1.4, 0.4)
     },
   },
+  Taxops: {
+    line: "Expense import · Tax",
+    body: tone(C.paper, -0.08),
+    // Stacks of coins.
+    topper: (k, g) => {
+      for (const [x, n] of [[-0.95, 2], [0, 4], [0.95, 6]] as const)
+        for (let i = 0; i < n; i++) k.cyl(g, 0.42, 0.17, i % 2 ? C.orange : C.sun, x + (i % 2) * 0.05, 0.1 + i * 0.19)
+    },
+  },
+  CEX: {
+    line: "Trading simulator · P/L",
+    body: C.violet,
+    // Candlesticks.
+    topper: (k, g) => {
+      const bars: [number, number, string][] = [[0.5, 0.6, C.red], [0.75, 0.8, C.teal], [0.6, 1, C.red], [1.1, 1, C.teal]]
+      bars.forEach(([h, y, c], i) => {
+        k.cyl(g, 0.05, h + 0.6, C.ink, -1.2 + i * 0.8, y)
+        k.box(g, 0.46, h, 0.46, c, -1.2 + i * 0.8, y, 0, 0.1)
+      })
+    },
+  },
+  "EZ Works": {
+    line: "React · Drag and drop",
+    body: C.orange,
+    // Kanban columns.
+    topper: (k, g) => {
+      k.box(g, 3, 1.7, 0.2, C.paper, 0, 0.85, -0.1, 0.1)
+      ;[[C.red, C.sun], [C.teal], [C.violet, C.pink, C.sky]].forEach((col, x) =>
+        col.forEach((c, y) => k.box(g, 0.78, 0.38, 0.2, c, -0.95 + x * 0.95, 1.4 - y * 0.47, 0.08, 0.08)),
+      )
+    },
+  },
 }
 
 const fallback: Machine = { line: "", body: C.sun, topper: (k, g) => void k.cyl(g, 0.36, 1.4, C.ink, 0, 0.6) }
