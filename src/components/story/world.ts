@@ -6,11 +6,20 @@ import { createClay, disposeTree, type Clay } from "./clay"
 import { buildMachine } from "./machines"
 import { BG, C, tone } from "./palette"
 import { loadPerson } from "./person"
-import { between, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, LINE_END, LOOP, mix, PERSON, stationX, stepAt, STEPS, stopAt, WORKFLOW, type CameraKey } from "./timeline"
+import { between, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, LINE_END, LOOP, mix, PERSON, PRINTER_X, RECEIPT, stationX, stepAt, STEPS, stopAt, WORKFLOW, type CameraKey } from "./timeline"
 
 const SANS = '"Instrument Sans", sans-serif'
 const HAND = '"Patrick Hand", cursive'
 const FOV = 28
+
+/** The figures on the receipt, all from the December 2026 résumés. */
+const RESULTS = [
+  ["1.1 s", "average voice reply", "Fruition, outbound phone agent", C.red],
+  ["11 s", "to compare software", "Proploy, 13-tool agent, median", C.blue],
+  ["535/536", "fields read correctly", "Veridoc, 34 synthetic documents", C.red],
+  ["99.9%", "store uptime", "Dunne, as the only engineer", C.blue],
+  ["~140", "pull requests merged", "Proploy, as primary reviewer", C.red],
+]
 
 function wrap(g: CanvasRenderingContext2D, s: string, x: number, y: number, width: number, lead: number) {
   let line = ""
@@ -308,7 +317,45 @@ export async function createWorld(canvas: HTMLCanvasElement, onChange: () => voi
   projects.forEach((_, i) => gears.push(buildMachine(k, line, i, stationX(i), -17.3, onChange)))
   const spin = new T.Matrix4()
 
+  // 5. Results: clipped so it feeds out of the printer.
+  const clip = new T.Plane(new T.Vector3(0, 1, 0), 0)
+  const printer = k.group(world, PRINTER_X, -18.3)
+  k.box(printer, 8.2, 4.6, 3, C.blue, 0, 0, 0, 0.5)
+  k.box(printer, 6.5, 1.7, 0.3, C.ink, 0, 0.75, 1.45, 0.2)
+  k.text(printer, "Results", 0.6, C.sun, 0, 0.75, 1.58, { depth: 0.14 })
+  k.disc(printer, 0.24, 0.3, C.red, -2.9, -0.85, 1.5)
+  k.disc(printer, 0.24, 0.3, C.sun, -2.2, -0.85, 1.5)
+  k.box(printer, 7, 0.75, 3.5, k.clay(C.ink), 0, -2.1, 0.1, 0.3)
+  {
+    const r = k.group(world, PRINTER_X, 0, 0.5)
+    const end = -22.6 - RESULTS.length * 3.2
+    const s = new T.Shape()
+    s.moveTo(-2.8, -20)
+    s.lineTo(2.8, -20)
+    for (let i = 0; i <= 28; i++) s.lineTo(2.8 - i * 0.2, end - (i % 2) * 0.3)
+    const paper = new T.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 3 })
+    k.add(r, paper, k.clay(C.paper, true, clip))
+    RESULTS.forEach(([n, a, b, c], i) => {
+      const y = -22.3 - i * 3.2
+      k.text(r, n, 0.63, k.clay(c, true, clip), -2.35, y, 0.16, { depth: 0.2, left: true })
+      const map = k.texture(1000, 260, (q) => {
+        q.fillStyle = C.ink
+        q.font = `600 66px ${SANS}`
+        q.fillText(a, 0, 80)
+        q.font = `500 54px ${SANS}`
+        q.fillStyle = tone(C.ink, 0.28)
+        q.fillText(b, 0, 165)
+      })
+      k.print(r, 4.8, 1.25, map, 0.05, y - 1.22, 0.18, clip)
+      if (i < RESULTS.length - 1) k.box(r, 4.7, 0.07, 0.07, k.clay(C.grey, true, clip), 0, y - 1.95, 0.18, 0.03)
+    })
+  }
+
   world.add(person.g)
+  // The lift they ride down the results: a platform on two ropes.
+  const lift = k.group(world)
+  k.box(lift, 2.6, 0.2, 1.7, C.wood, 0, -0.1, 0, 0.08)
+  for (const m of [-1, 1]) k.cyl(lift, 0.035, 60, k.clay(C.ink, true), m * 1.2, 30)
 
   // Light follows the camera so one shadow map covers the whole journey.
   scene.add(new T.HemisphereLight("#ffffff", "#dfe3e2", 1.65))
@@ -386,6 +433,8 @@ export async function createWorld(canvas: HTMLCanvasElement, onChange: () => voi
       },
       t,
     )
+    lift.visible = riding
+    lift.position.set(me.x, me.y - 0.85 * me.s, me.z)
 
     bench.visible = t > 1.6 && t < 6.8
     file.visible = t > 3.1 && t < stepAt(5) + 0.12
@@ -423,6 +472,7 @@ export async function createWorld(canvas: HTMLCanvasElement, onChange: () => voi
       }
       for (const r of rollers) r.instanceMatrix.needsUpdate = true
     }
+    clip.constant = 20.2 + clamp((t - RECEIPT.from) / (RECEIPT.to - RECEIPT.from)) * (RESULTS.length * 3.2 + 5)
   }
 
   let [width, height, ratio, dirty] = [0, 0, Math.min(devicePixelRatio, 1.75), true]
