@@ -3,6 +3,7 @@ import { Link } from "react-router"
 
 import { projects } from "@/data/projects"
 import { resume } from "@/data/resume"
+import { aiAndBackend, cloudDataAndFrontend } from "@/data/stack"
 
 /** Everything in the story again, as an ordinary page: for a recruiter in a hurry, search, and screen readers. */
 export function Details() {
@@ -53,6 +54,39 @@ export function Details() {
                   </a>
                 )}
               </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="journey" aria-labelledby="journey-title" className="story-band bg-[var(--mid)]">
+        <h2 id="journey-title" className="story-heading">
+          {resume.routeTitle}
+        </h2>
+        <ol className="mt-10">
+          {[...resume.route].reverse().map((r) => (
+            <li key={r.org} className="grid gap-x-10 gap-y-2 border-t-2 border-[var(--ink)] py-7 md:grid-cols-[1fr_1.4fr]">
+              <div>
+                <h3 className="text-[28px] leading-tight font-semibold tracking-[-0.03em]">{r.org}</h3>
+                <p className="mt-1">{r.title}</p>
+                <p>{r.year}</p>
+              </div>
+              <p className="max-w-[58ch] text-[18px] leading-relaxed">{r.text}</p>
+            </li>
+          ))}
+        </ol>
+        <h2 id="kit" className="story-heading mt-16">
+          Tech stack
+        </h2>
+        <ul className="mt-8 flex flex-wrap gap-2.5">
+          {[...aiAndBackend, ...cloudDataAndFrontend].map((t) => (
+            <li key={t.name} className="flex items-center gap-2 rounded-full bg-[var(--light)] px-4 py-2.5 font-medium">
+              {t.icon && (
+                <svg viewBox="0 0 24 24" className="size-[18px]" fill="currentColor" aria-hidden>
+                  <path d={t.icon.path} />
+                </svg>
+              )}
+              {t.name}
             </li>
           ))}
         </ul>
