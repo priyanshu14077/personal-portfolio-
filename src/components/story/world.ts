@@ -6,7 +6,9 @@ import { createClay, disposeTree, type Clay } from "./clay"
 import { buildMachine } from "./machines"
 import { BG, C, tone } from "./palette"
 import { loadPerson } from "./person"
-import { between, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, LINE_END, LOOP, mix, PERSON, PRINTER_X, RECEIPT, stationX, stepAt, STEPS, stopAt, WORKFLOW, type CameraKey } from "./timeline"
+import {
+  between, BLANK_FROM, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, LINE_END, LOOP, mix, PERSON, PRINTER_X, RECEIPT, stationX, stepAt, STEPS, stopAt, WORKFLOW, type CameraKey,
+} from "./timeline"
 
 const SANS = '"Instrument Sans", sans-serif'
 const HAND = '"Patrick Hand", cursive'
@@ -351,6 +353,25 @@ export async function createWorld(canvas: HTMLCanvasElement, onChange: () => voi
     })
   }
 
+  // 6. Contact: the person beside a clipboard waiting for the reader's project.
+  k.box(world, 38, 1, 9, tone(BG.red, -0.2), PRINTER_X, -57.4, 0, 0.3)
+  {
+    const g = k.group(world, PRINTER_X + 1.1, -54.1, 0)
+    k.box(g, 4.2, 5.4, 0.3, C.wood, 0, -0.1, 0, 0.25)
+    k.box(g, 1.8, 0.55, 0.5, k.clay(tone(C.violet, 0.25)), 0, 2.45, 0.25, 0.16)
+    k.disc(g, 0.15, 0.3, C.ink, 0, 2.5, 0.5)
+    const p = k.group(g, 3.1, -2.5, 0.5)
+    p.rotation.z = -0.12
+    k.cyl(p, 0.17, 2.9, C.blue, 0, 2.15)
+    k.cyl(p, 0.02, 0.7, "#f3cfa0", 0, 0.35, 0, 0.17)
+    k.ball(p, 0.18, C.pink, 0, 3.6)
+  }
+  const blank = k.group(world)
+  k.box(blank, 1.3, 1.7, 0.09, k.clay(C.paper, true), 0, 0, 0, 0.045)
+  k.text(blank, "Your", 0.2, C.blue, 0, 0.42, 0.04, { depth: 0.05 })
+  k.text(blank, "project", 0.17, C.blue, 0, 0.13, 0.04, { depth: 0.05 })
+  for (const y of [-0.18, -0.36, -0.54]) k.box(blank, 0.94, 0.05, 0.05, C.grey, 0, y, 0.06, 0.025)
+
   world.add(person.g)
   // The lift they ride down the results: a platform on two ropes.
   const lift = k.group(world)
@@ -452,6 +473,12 @@ export async function createWorld(canvas: HTMLCanvasElement, onChange: () => voi
     // 80 rings of 12 sides, 6 indices a side.
     loop.geometry.setDrawRange(0, Math.floor(back * 80) * 72)
     arrow.visible = back === 1
+
+    const drop = clamp((t - BLANK_FROM) / (END_AT - BLANK_FROM))
+    blank.visible = drop > 0
+    blank.position.set(PRINTER_X + 1.1, mix(-47, -54.3, drop * (2 - drop)), 0.3)
+    blank.rotation.set(0, mix(1.5, 0, drop), 0)
+    blank.scale.setScalar(2.6)
 
     line.visible = t > 9.7
     desk.visible = t > 5.9 && t < 11
