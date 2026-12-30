@@ -1,14 +1,30 @@
 import * as T from "three"
 
 import { resume } from "@/data/resume"
-import { createClay, disposeTree } from "./clay"
+import { createClay, disposeTree, type Clay } from "./clay"
 import { BG, C, tone } from "./palette"
 import { loadPerson } from "./person"
-import { between, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, mix, PERSON, stepAt, stopAt, type CameraKey } from "./timeline"
+import { between, CAMERA, clamp, END_AT, JUMP, LIFT_FROM, LOOP, mix, PERSON, stepAt, STEPS, stopAt, WORKFLOW, type CameraKey } from "./timeline"
 
 const SANS = '"Instrument Sans", sans-serif'
 const HAND = '"Patrick Hand", cursive'
 const FOV = 28
+
+function buildPaper(k: Clay, parent: T.Object3D, color: string, title: string) {
+  const g = k.group(parent)
+  k.box(g, 1.3, 1.7, 0.09, k.clay(color, true), 0, 0, 0, 0.045)
+  const map = k.texture(520, 680, (q) => {
+    q.fillStyle = C.ink
+    q.font = `600 62px ${SANS}`
+    q.fillText(title, 50, 110, 420)
+    q.fillStyle = "rgba(43,45,66,.28)"
+    ;[320, 420, 380, 400, 240].forEach((w, i) => q.fillRect(50, 180 + i * 62, w, 20))
+    q.fillRect(50, 540, 150, 20)
+    q.fillRect(280, 540, 190, 20)
+  })
+  k.print(g, 1.3, 1.7, map, 0, 0, 0.0475)
+  return g
+}
 
 export type StoryWorld = {
   /** Draws the story at `t` screens and returns the background colour. */
@@ -62,6 +78,90 @@ export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => vo
       k.cyl(s, 0.09, 8, C.ink, 0, 4.4)
     }
   }
+
+  // 2. Discover: the six steps every system shares, on one bench, with a loop back to the start.
+  const bench = k.group(world, 0, -19.4)
+  const lamps: T.Mesh[] = []
+  const ticks: T.Mesh[] = []
+  const bars: T.Mesh[] = []
+  const cogs: T.Group[] = []
+  let approved: T.Group, choice: T.Mesh, loop: T.Mesh, arrow: T.Mesh
+  {
+    const g = bench
+    k.box(g, 26, 2.4, 3.4, tone(BG.night, 0.12), 0, -1.2, 0, 0.3)
+    const at = STEPS.map((x) => k.group(g, x))
+    WORKFLOW.forEach(([name, ...lines], i) => {
+      const s = at[i]
+      k.text(s, name, 0.32, C.paper, 0, -0.56, 1.68, { depth: 0.07, fit: 2.75 })
+      const map = k.texture(870, 230, (q) => {
+        q.fillStyle = C.paper
+        q.font = `500 68px ${SANS}`
+        q.textAlign = "center"
+        lines.forEach((l, j) => q.fillText(l, 435, 74 + j * 84, 860))
+      })
+      k.print(s, 2.9, 0.77, map, 0, -1.28, 1.71)
+      if (i < 5) k.cyl(s, 0.15, 3.05, C.sun, 1.52, 0.4, -0.3).rotation.z = Math.PI / 2
+      k.disc(s, 0.16, 0.12, tone(C.blue, -0.08), 0, -0.02, 1.62)
+      lamps.push(k.ball(s, 0.18, k.clay(C.sun, true), 0, -0.02, 1.68))
+    })
+
+    // Connect: a file, a database and a chat.
+    const doc = buildPaper(k, at[0], C.paper, "Files")
+    doc.position.set(0.55, 1.5, -0.3)
+    doc.scale.setScalar(1.25)
+    for (let i = 0; i < 3; i++) k.cyl(at[0], 0.56, 0.4, k.clay(C.teal, true), -0.6, 0.22 + i * 0.47, 0.35)
+    k.box(at[0], 1.3, 0.78, 0.35, C.pink, -0.75, 2.1, 0.5, 0.17)
+    k.cyl(at[0], 0.02, 0.4, k.clay(C.pink, true), -0.85, 1.63, 0.5, 0.17)
+    for (const m of [-1, 0, 1]) k.ball(at[0], 0.09, C.paper, -0.75 + m * 0.3, 2.1, 0.68)
+
+    // Understand: a lens on a box.
+    k.box(at[1], 2.2, 2.4, 1.4, C.blue, 0, 1.22, 0, 0.35)
+    k.disc(at[1], 0.7, 0.3, C.ink, 0, 1.3, 0.75)
+    k.ring(at[1], 0.72, 0.13, C.paper, 0, 1.3, 0.9)
+    k.ball(at[1], 0.44, k.clay(C.sky, true), 0, 1.3, 0.7)
+
+    // Decide: a question with two ways out; one lights up.
+    k.tube(at[2], [[0, 1.9], [-0.35, 1.3], [-0.68, 0.5]], 0.09, C.paper)
+    k.tube(at[2], [[0, 1.9], [0.35, 1.3], [0.68, 0.5]], 0.09, C.paper)
+    k.box(at[2], 1.15, 1.15, 0.5, k.clay(C.red, true), 0, 1.95, 0.1, 0.18).rotation.z = Math.PI / 4
+    k.text(at[2], "?", 0.62, C.paper, 0, 1.95, 0.36, { depth: 0.08 })
+    for (const m of [-1, 1]) k.box(at[2], 0.95, 0.75, 0.6, k.clay(tone(C.violet, 0.25), true), m * 0.68, 0.39, 0.1, 0.2)
+    choice = k.box(at[2], 1, 0.8, 0.64, k.clay(C.sun, true), 0.68, 0.4, 0.1, 0.2)
+
+    // Act: meshed gears.
+    k.box(at[3], 2.3, 0.4, 1.1, C.wood, 0, 0.2, 0, 0.14)
+    cogs.push(k.gear(at[3], 0.68, C.teal, -0.3, 1.25, 0.1), k.gear(at[3], 0.42, C.red, 0.62, 2.1, 0.1))
+
+    // Review: a checklist and a person's stamp.
+    k.box(at[4], 2.3, 2.75, 0.35, C.wood, 0, 1.38, 0, 0.2)
+    k.box(at[4], 1.95, 2.35, 0.12, k.clay(C.paper, true), 0, 1.34, 0.2, 0.05)
+    for (let i = 0; i < 4; i++) {
+      const [x, y] = [-0.65, 2.15 - i * 0.5]
+      k.box(at[4], 1.05, 0.1, 0.06, C.grey, x + 0.85, y, 0.29, 0.03)
+      k.disc(at[4], 0.14, 0.05, tone(C.grey, 0.4), x, y, 0.27)
+      ticks.push(k.tube(at[4], [[x - 0.1, y + 0.01], [x - 0.02, y - 0.08], [x + 0.15, y + 0.14]], 0.04, C.teal, 0.34))
+    }
+    approved = k.group(at[4], 0, 0.72, 0.36)
+    approved.rotation.z = 0.14
+    k.box(approved, 2.2, 0.62, 0.14, C.teal, 0, 0, 0, 0.12)
+    k.text(approved, "Approved", 0.28, C.paper, 0, 0, 0.08, { depth: 0.05, fit: 1.9 })
+
+    // Improve: results that climb.
+    for (let i = 0; i < 4; i++) {
+      const h = 0.7 + i * 0.55
+      const b = k.box(at[5], 0.46, h, 0.6, k.clay([C.sky, C.pink, C.sun, C.teal][i], true), -0.84 + i * 0.56, 0, 0, 0.12)
+      b.geometry.translate(0, h / 2, 0)
+      bars.push(b)
+    }
+
+    // The loop: what the last step learns goes back to the first.
+    const [a, z] = [STEPS[5], STEPS[0]]
+    loop = k.tube(g, [[a, 2.6], [a - 0.5, 3.25], [a - 1.6, 3.45], [0, 3.5], [z + 1.6, 3.45], [z + 0.5, 3.25], [z, 2.85]], 0.08, C.sun, -0.9)
+    arrow = k.cyl(g, 0.02, 0.5, C.sun, z, 2.72, -0.9, 0.24)
+  }
+  // What the person carries from step to step.
+  const file = buildPaper(k, person.hold, tone(C.sun, 0.35), "Task")
+  file.scale.setScalar(0.24)
 
   world.add(person.g)
 
@@ -141,6 +241,23 @@ export async function createWorld(canvas: HTMLCanvasElement, _onChange: () => vo
       },
       t,
     )
+
+    bench.visible = t > 1.6 && t < 6.8
+    file.visible = t > 3.1 && t < stepAt(5) + 0.12
+    lamps.forEach((o, i) => o.scale.setScalar(Math.max(0.01, clamp((t - stepAt(i)) / 0.1))))
+    ticks.forEach((o, i) => (o.visible = t > stepAt(4) + i * 0.035))
+    const stamped = clamp((t - stepAt(4) - 0.14) / 0.14)
+    approved.visible = stamped > 0
+    approved.scale.setScalar(1 + (1 - stamped) * 0.9)
+    choice.visible = t > stepAt(2) + 0.08
+    cogs[0].rotation.z = t * 3
+    cogs[1].rotation.z = -t * 4.8 + 0.3
+    bars.forEach((b, i) => (b.scale.y = mix(0.25, 1, clamp((t - stepAt(5) - i * 0.03) / 0.14))))
+    const back = clamp((t - LOOP.from) / (LOOP.to - LOOP.from))
+    loop.visible = back > 0
+    // 80 rings of 12 sides, 6 indices a side.
+    loop.geometry.setDrawRange(0, Math.floor(back * 80) * 72)
+    arrow.visible = back === 1
 
   }
 
